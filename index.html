@@ -198,7 +198,7 @@ function renderAdmin() {
   <button class="btn" id="goimp" disabled onclick="doImport()">DB에 저장</button>
   <div class="sub" style="margin-top:8px">같은 거래는 다시 올려도 중복 저장되지 않아요. 입금은 모두 벌금(5,000원당 1회)으로, 이자입금은 이자로, 출금은 지출로 분류돼요.</div></div>
   <div class="card"><h2>👥 멤버 관리</h2>
-  ${MEMBERS.map(m => `<div class="row"><div class="name">${esc(m.name)}<small>벌금 ${cnt[m.id] || 0}회${m.aliases.length ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</small></div><button class="btn gray" style="width:auto;margin:0;padding:6px 12px;font-size:13px" onclick="renameM(${m.id},'${esc(m.name)}')">이름변경</button></div>`).join("") || `<div class="empty">멤버 없음</div>`}
+  ${MEMBERS.map(m => `<div class="row"><div class="name">${esc(m.name)}<small>벌금 ${cnt[m.id] || 0}회${m.aliases.length ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</small></div><button class="btn gray" style="width:auto;margin:0;padding:6px 10px;font-size:13px" onclick="renameM(${m.id})">이름변경</button><button class="btn gray" style="width:auto;margin:0;padding:6px 10px;font-size:13px;color:#dc2626" onclick="delM(${m.id})">삭제</button></div>`).join("") || `<div class="empty">멤버 없음</div>`}
   <h2 style="margin-top:14px">같은 사람 합치기 (입금자명이 다를 때)</h2>
   <select id="mf">${opts}</select><div class="sub" style="margin:4px 0">↓ 이 사람을 아래로 합쳐요</div><select id="mt">${opts}</select>
   <button class="btn" onclick="mergeM()">합치기</button><div id="mmsg" class="msg"></div></div>
@@ -211,7 +211,15 @@ async function login() {
   PIN = pin; ADMIN = true; sessionStorage.setItem("pin", pin); render();
 }
 function logout() { ADMIN = false; PIN = ""; sessionStorage.removeItem("pin"); render(); }
-async function renameM(id, old) {
+async function delM(id) {
+  const n = mname(id);
+  if (!confirm(`'${n}' 멤버를 삭제할까요?\n이 멤버의 벌금 내역은 '기타 입금'으로 바뀌고 벌금 집계에서 빠져요.`)) return;
+  const { error } = await sb.rpc("admin_delete_member", { pin: PIN, mid: id });
+  if (error) return alert(error.message);
+  await loadAll(); render();
+}
+async function renameM(id) {
+  const old = mname(id);
   const n = prompt("새 이름", old); if (!n || n === old) return;
   const { error } = await sb.rpc("admin_rename_member", { pin: PIN, mid: id, new_name: n });
   if (error) return alert(error.message);

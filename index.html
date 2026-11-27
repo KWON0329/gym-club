@@ -74,23 +74,43 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 .empty{text-align:center;color:var(--t3);font-size:13px;font-weight:500;padding:26px 0 22px}
 .empty svg{margin:0 auto 8px;opacity:.5}
 
+/* ---------- quick links ---------- */
+.qbar{display:flex;gap:3px;margin:0 0 5px;justify-content:flex-end}
+.qchip{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  background:transparent;border:0;border-radius:10px;padding:7px 9px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--t2);text-decoration:none;
+  white-space:nowrap;transition:background .15s,transform .12s;
+}
+.qchip:active{background:var(--bg2);transform:scale(.97)}
+
 /* ---------- account ---------- */
-.acct{display:flex;align-items:center;gap:12px;padding:13px 14px 13px 15px;margin-bottom:12px}
+.acct{display:block;padding:15px 15px 13px;margin-bottom:12px}
+.acct-top{display:flex;align-items:center;gap:12px}
 .acct-ico{width:36px;height:36px;border-radius:12px;background:var(--blue-t);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
 .acct-ico svg{width:19px;height:19px}
 .acct-mid{flex:1;min-width:0}
 .acct-lbl{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--t3);line-height:1.2}
 .acct-bank{font-size:9.5px;font-weight:800;color:var(--blue-d);background:var(--blue-t);border-radius:999px;padding:2px 6px}
 .acct-no{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--t1);margin-top:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.acct-cp{
-  flex:none;border:0;border-radius:11px;background:var(--blue-t);color:var(--blue-d);
-  font-size:12px;font-weight:800;letter-spacing:-.02em;padding:9px 11px;
-  display:inline-flex;align-items:center;gap:4px;transition:background .18s,color .18s,transform .12s;
+.acct-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.acct-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border:0;border-radius:12px;background:var(--bg2);color:var(--t2);
+  font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  padding:10px 4px;white-space:nowrap;text-decoration:none;
+  transition:background .18s,color .18s,transform .12s;
 }
-.acct-cp svg{width:13px;height:13px;flex:none}
-.acct-cp:active{transform:scale(.94)}
-.acct-cp.done{background:var(--green-t);color:#009B5C}
-@media (max-width:340px){.acct-no{font-size:14px}.acct-cp{padding:9px 10px}}
+.acct-btn svg{width:13px;height:13px;flex:none}
+.acct-btn.toss{background:var(--blue-t);color:var(--blue-d)}
+.acct-btn:active{transform:scale(.96)}
+.acct-btn.done{background:var(--green-t);color:#009B5C}
+@media (max-width:340px){
+  .acct-no{font-size:14px}
+  .acct-btn{font-size:11px;gap:3px;padding:9px 2px}
+  .acct-btn svg{width:12px;height:12px}
+  .qchip{font-size:11px;padding:6px 7px;gap:3px}
+}
 
 /* ---------- rank ---------- */
 .hero{position:relative;overflow:hidden}
@@ -463,6 +483,37 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 .cv em{display:block;font-style:normal;font-size:9px;font-weight:600;color:var(--t3);letter-spacing:-.01em;margin-top:4px}
 .cv b{color:#B44A0E}
 
+/* ---------- rules sheet ---------- */
+.r-hd{display:flex;align-items:center;gap:11px;padding-right:34px;margin-bottom:16px}
+.r-ico{
+  width:42px;height:42px;border-radius:14px;background:var(--blue-t);font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.r-hd-t h2{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.r-hd-t p{font-size:11px;font-weight:600;color:var(--t3);margin-top:4px}
+.r-list{background:var(--bg2);border-radius:16px;padding:2px 2px}
+.r-item{display:flex;gap:11px;padding:12px 11px;border-top:1px solid #EAEDF1}
+.r-item:first-child{border-top:0}
+.r-e{
+  width:30px;height:30px;border-radius:10px;background:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
+  box-shadow:0 1px 2px rgba(17,26,40,.05);
+}
+.r-l{font-size:10.5px;font-weight:800;color:var(--t3);line-height:1.2}
+.r-v{font-size:13px;font-weight:600;color:var(--t1);margin-top:5px;line-height:1.4;letter-spacing:-.02em}
+.r-v b{font-weight:800}
+.r-s{display:block;font-size:10.5px;font-weight:600;color:var(--t3);margin-top:3px;letter-spacing:-.01em}
+.r-links{display:grid;gap:8px;margin-top:14px}
+.r-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:14px;padding:13px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:none;transition:transform .12s;
+}
+.r-link:active{transform:scale(.985)}
+.r-link.toss{background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(49,130,246,.85)}
+.r-link.ow{background:var(--bg2);color:var(--t1)}
+.r-foot{font-size:10.5px;font-weight:600;color:var(--t3);text-align:center;margin-top:12px;line-height:1.5}
+
 /* ---------- nav ---------- */
 nav{
   position:fixed;left:50%;transform:translateX(-50%);
@@ -503,6 +554,7 @@ nav button:active svg{transform:scale(.92)}
 </header>
 <main>
 <section id="p-rank">
+  <div class="qbar" id="quickbar"></div>
   <div id="acctbar"></div>
   <div class="card hero"><div class="hero-top"><span class="lbl">누적 벌금</span><span class="unit">1회 5,000원</span></div><div class="big" style="color:#D9DEE5">0<span>원</span></div></div>
 </section>
@@ -583,18 +635,29 @@ const IC = {
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>`,
   empty: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5h7"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>`,
   bank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5L12 4l8.5 5.5"/><path d="M5.5 9.5v9M18.5 9.5v9"/><path d="M9.5 9.5v9M14.5 9.5v9"/><path d="M3.5 18.5h17"/></svg>`,
-  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15"/></svg>`
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15"/></svg>`,
+  ext: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M18.5 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 18V8.5A2.5 2.5 0 0 1 6.5 6H10"/></svg>`
 };
 
-/* ---------- 모임 통장 계좌번호 ---------- */
+/* ---------- 모임 통장 계좌번호 · 바로가기 ---------- */
 const ACCT_NO = "1000-8828-8110";
+const TOSS_URL = "https://toss.im/_ul/X6EB9g";
+const OWWW_URL = "https://owwmobile.page.link/qJCfy1PS7TatCHcj7";
+const quickBar = () => `<button class="qchip" type="button" onclick="openRules()">📜 모임 회칙</button>
+  <a class="qchip" href="${OWWW_URL}" target="_blank" rel="noopener noreferrer">📸 오운완</a>`;
 const acctCard = () => `<div class="card acct">
-  <span class="acct-ico">${IC.bank}</span>
-  <div class="acct-mid">
-    <div class="acct-lbl">모임 통장 <span class="acct-bank">토스뱅크</span></div>
-    <div class="acct-no">${ACCT_NO}</div>
+  <div class="acct-top">
+    <span class="acct-ico">${IC.bank}</span>
+    <div class="acct-mid">
+      <div class="acct-lbl">모임 통장 <span class="acct-bank">토스뱅크</span></div>
+      <div class="acct-no">${ACCT_NO}</div>
+    </div>
   </div>
-  <button class="acct-cp" type="button" aria-label="계좌번호 복사" onclick="copyAcct(this)">${IC.copy}<span>복사</span></button>
+  <div class="acct-acts">
+    <button class="acct-btn" type="button" aria-label="계좌번호 복사" onclick="copyAcct(this)">${IC.copy}<span>복사</span></button>
+    <a class="acct-btn toss" href="${TOSS_URL}" target="_blank" rel="noopener noreferrer" aria-label="토스에서 모임 통장 열기">${IC.ext}<span>토스 열기</span></a>
+    <button class="acct-btn" type="button" aria-label="모임 회칙 보기" onclick="openRules()">📜 회칙</button>
+  </div>
 </div>`;
 function copyAcct(btn) {
   const done = () => {
@@ -623,6 +686,51 @@ function copyAcct(btn) {
   } else fallback();
 }
 document.querySelector("#acctbar").innerHTML = acctCard();
+document.querySelector("#quickbar").innerHTML = quickBar();
+/* ---------- 📜 모임 회칙 모달 ---------- */
+let RULE_OV = null;
+function openRules() {
+  if (document.getElementById("rb")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "mb"; wrap.id = "rb";
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+    <div class="grab"></div>
+    <button class="shut" type="button" aria-label="닫기" onclick="closeRules()">${IC.close}</button>
+    <div class="r-hd">
+      <span class="r-ico">📜</span>
+      <div class="r-hd-t"><h2 id="rtitle">모임 회칙</h2><p>다신업서 운동계 · 벌금 규칙</p></div>
+    </div>
+    <div class="r-list">
+      <div class="r-item"><span class="r-e">🎯</span><div><div class="r-l">방문 목표</div><div class="r-v">주 <b>3회</b> 방문<span class="r-s">주 시작은 월요일</span></div></div></div>
+      <div class="r-item"><span class="r-e">💸</span><div><div class="r-l">벌금 기준</div><div class="r-v">목표 실패 시 <b>5,000원</b><span class="r-s">토스뱅크 모임통장 ${ACCT_NO}</span></div></div></div>
+      <div class="r-item"><span class="r-e">📅</span><div><div class="r-l">최소 기간</div><div class="r-v"><b>3개월</b> 미만 탈퇴 시 <b>50,000원</b></div></div></div>
+      <div class="r-item"><span class="r-e">🍽️</span><div><div class="r-l">사용처</div><div class="r-v">모인 벌금은 추후 <b>회식</b>에 사용</div></div></div>
+      <div class="r-item"><span class="r-e">📸</span><div><div class="r-l">인증 방법</div><div class="r-v"><b>오운완</b> 앱으로 운동 인증</div></div></div>
+    </div>
+    <div class="r-links">
+      <a class="r-link toss" href="${TOSS_URL}" target="_blank" rel="noopener noreferrer">💸 토스 모임통장 열기</a>
+      <a class="r-link ow" href="${OWWW_URL}" target="_blank" rel="noopener noreferrer">📸 오운완 앱 열기</a>
+    </div>
+    <p class="r-foot">벌금은 위 모임 통장으로 입금해 주세요.</p>
+  </div>`;
+  wrap.addEventListener("click", e => { if (e.target === wrap) closeRules(); });
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => wrap.classList.add("on"));
+  const shut = wrap.querySelector(".shut");
+  if (shut) try { shut.focus({ preventScroll: true }); } catch (e) { /* 포커스 실패는 무시 */ }
+  document.addEventListener("keydown", escRules);
+  RULE_OV = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+}
+function escRules(e) { if (e.key === "Escape") closeRules(); }
+function closeRules() {
+  const el = document.getElementById("rb"); if (!el) return;
+  el.classList.remove("on");
+  document.removeEventListener("keydown", escRules);
+  document.body.style.overflow = RULE_OV || "";
+  RULE_OV = null;
+  setTimeout(() => el.remove(), 240);
+}
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
@@ -676,7 +784,7 @@ function renderRank() {
   const total = payers.reduce((s, x) => s + x.amt, 0), max = payers.length ? payers[0].amt : 1;
   const cntAll = payers.reduce((s, x) => s + x.cnt, 0);
 
-  let h = acctCard() + `<div class="card hero">
+  let h = `<div class="qbar" id="quickbar">${quickBar()}</div>` + acctCard() + `<div class="card hero">
     <div class="hero-top"><span class="lbl">누적 벌금</span><span class="unit">1회 ${num(FINE_UNIT)}원 기준</span></div>
     <div class="big">${num(total)}<span>원</span></div>
     <div class="hero-foot"><span>총 ${cntAll}회</span><span class="sep"></span><span>${payers.length}명 참여</span>${zeros.length ? `<span class="sep"></span><span>개근 ${zeros.length}명</span>` : ""}${payers.length ? `<span class="sep"></span><span>1인 평균 ${num(Math.round(total / payers.length))}원</span>` : ""}</div>

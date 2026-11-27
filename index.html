@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>운동모임 벌금·회비</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f3f4f6;color:#111827;padding-bottom:70px}
+header{background:#111827;color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:18px}
+header p{margin:4px 0 0;font-size:12px;color:#9ca3af}
+nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;font-size:11px;color:#6b7280}
+nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:1px}
+nav button.on{color:#2563eb;font-weight:700}
+main{padding:14px;max-width:560px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card h2{font-size:14px;margin:0 0 10px;color:#374151}
+.big{font-size:30px;font-weight:800}
+.sub{font-size:12px;color:#6b7280}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f9fafb;border-radius:10px;padding:10px}
+.stat .n{font-size:17px;font-weight:700;margin-top:2px}
+.row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #f3f4f6;gap:10px}
+.row:last-child{border:0}
+.rank{width:28px;text-align:center;font-weight:800;color:#6b7280}
+.name{flex:1;font-weight:600}
+.name small{display:block;font-weight:400;color:#9ca3af;font-size:11px}
+.amt{font-weight:700;text-align:right}
+.amt small{display:block;font-weight:400;color:#9ca3af;font-size:11px}
+.bar{height:6px;border-radius:3px;background:#e5e7eb;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ef4444}
+.in{color:#2563eb}.out{color:#dc2626}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #f3f4f6}
+th:first-child,td:first-child{text-align:left}
+th{color:#6b7280;font-weight:600;font-size:12px}
+input,select,button.btn{font-size:15px;padding:10px;border:1px solid #d1d5db;border-radius:10px;width:100%;background:#fff}
+button.btn{background:#2563eb;color:#fff;border:0;font-weight:700;margin-top:8px}
+button.btn.gray{background:#e5e7eb;color:#111827}
+button.btn:disabled{opacity:.5}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:8px;background:#e5e7eb;color:#374151}
+.tag.fine{background:#fee2e2;color:#b91c1c}.tag.interest{background:#dcfce7;color:#15803d}.tag.expense{background:#ffedd5;color:#c2410c}
+.msg{font-size:13px;margin-top:8px;white-space:pre-wrap}
+.err{color:#dc2626}.ok{color:#15803d}
+.hide{display:none}
+.tx select{width:auto;padding:4px;font-size:12px}
+.week{padding:10px 0;border-bottom:1px solid #f3f4f6}
+.week:last-child{border:0}
+.week .hd{display:flex;justify-content:space-between;font-weight:700}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:#fee2e2;color:#b91c1c;font-size:12px;padding:3px 8px;border-radius:10px}
+.empty{text-align:center;color:#9ca3af;padding:24px 0;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>🏋️ 운동모임 벌금·회비</h1><p id="upd">불러오는 중…</p></header>
+<main>
+<section id="p-rank"></section>
+<section id="p-fee" class="hide"></section>
+<section id="p-week" class="hide"></section>
+<section id="p-list" class="hide"></section>
+<section id="p-admin" class="hide"></section>
+</main>
+<nav>
+<button data-p="rank" class="on"><b>🏆</b>벌금랭킹</button>
+<button data-p="fee"><b>💰</b>회비</button>
+<button data-p="week"><b>📅</b>주차별</button>
+<button data-p="list"><b>🧾</b>내역</button>
+<button data-p="admin"><b>🔐</b>관리</button>
+</nav>
+<script>
+const SUPABASE_URL = "https://luibnuxikbrfwenunwxv.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1aWJudXhpa2JyZndlbnVud3h2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NTExMzAsImV4cCI6MjExMTMyNzEzMH0.r6174PHoYPSuW0yrkck_57_u-0vA1GtFgsXJ9CK_e8Y";
+const FINE_UNIT = 5000;
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let TX = [], MEMBERS = [], PIN = sessionStorage.getItem("pin") || "", ADMIN = false, PARSED = [];
+const $ = s => document.querySelector(s);
+const won = n => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("ko-KR") + "원";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kst = d => new Date(new Date(d).getTime() + 9 * 3600e3);
+const p2 = n => String(n).padStart(2, "0");
+const fmtDT = d => { const k = kst(d); return `${k.getUTCFullYear()}.${p2(k.getUTCMonth() + 1)}.${p2(k.getUTCDate())} ${p2(k.getUTCHours())}:${p2(k.getUTCMinutes())}`; };
+const CAT = { fine: "벌금", interest: "이자", expense: "지출", other: "기타" };
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hide"));
+  $("#p-" + b.dataset.p).classList.remove("hide");
+});
+
+async function loadAll() {
+  let all = [], from = 0;
+  while (true) {
+    const { data, error } = await sb.from("transactions").select("*").order("tx_at", { ascending: false }).range(from, from + 999);
+    if (error) throw error;
+    all = all.concat(data);
+    if (data.length < 1000) break;
+    from += 1000;
+  }
+  TX = all;
+  const m = await sb.from("members").select("*").order("name");
+  if (m.error) throw m.error;
+  MEMBERS = m.data;
+}
+const mname = id => (MEMBERS.find(m => m.id === id) || {}).name || "(미지정)";
+
+function render() {
+  renderRank(); renderFee(); renderWeek(); renderList(); renderAdmin();
+  $("#upd").textContent = TX.length ? `최근 거래 ${fmtDT(TX[0].tx_at)} · 총 ${TX.length}건` : "아직 데이터가 없어요. 관리 탭에서 엑셀을 올려주세요.";
+}
+
+function renderRank() {
+  const fines = TX.filter(t => t.category === "fine");
+  const by = {};
+  fines.forEach(t => { const k = t.member_id; (by[k] = by[k] || { id: k, cnt: 0, amt: 0, last: t.tx_at }).cnt += t.fine_count; by[k].amt += t.amount; if (t.tx_at > by[k].last) by[k].last = t.tx_at; });
+  const list = Object.values(by).sort((a, b) => b.amt - a.amt || b.cnt - a.cnt);
+  const total = list.reduce((s, x) => s + x.amt, 0), max = list.length ? list[0].amt : 1;
+  const medal = ["🥇", "🥈", "🥉"];
+  let h = `<div class="card"><h2>누적 벌금 총액</h2><div class="big">${won(total)}</div><div class="sub">${list.reduce((s, x) => s + x.cnt, 0)}회 · 벌금 ${won(FINE_UNIT)} 기준</div></div>`;
+  h += `<div class="card"><h2>🏆 벌금 랭킹 (많이 낸 순)</h2>`;
+  if (!list.length) h += `<div class="empty">벌금 내역이 없어요</div>`;
+  list.forEach((x, i) => {
+    h += `<div class="row"><div class="rank">${medal[i] || i + 1}</div><div class="name">${esc(mname(x.id))}<small>최근 ${fmtDT(x.last).slice(0, 10)}</small><div class="bar"><i style="width:${Math.round(x.amt / max * 100)}%"></i></div></div><div class="amt">${won(x.amt)}<small>${x.cnt}회</small></div></div>`;
+  });
+  $("#p-rank").innerHTML = h + `</div>`;
+}
+
+function renderFee() {
+  const bal = TX.length ? TX[0].balance : 0;
+  const sum = c => TX.filter(t => t.category === c).reduce((s, t) => s + t.amount, 0);
+  const fine = sum("fine"), other = sum("other"), interest = sum("interest"), exp = sum("expense");
+  let h = `<div class="card"><h2>현재 모임 통장 잔액</h2><div class="big">${won(bal)}</div></div>`;
+  h += `<div class="card"><h2>누적 수입 · 지출</h2><div class="grid">
+  <div class="stat"><div class="sub">벌금 수입</div><div class="n in">${won(fine)}</div></div>
+  <div class="stat"><div class="sub">이자 수입</div><div class="n in">${won(interest)}</div></div>
+  <div class="stat"><div class="sub">기타 입금</div><div class="n in">${won(other)}</div></div>
+  <div class="stat"><div class="sub">지출(출금)</div><div class="n out">${won(exp)}</div></div></div></div>`;
+  const mo = {};
+  TX.forEach(t => { const k = kst(t.tx_at); const key = `${k.getUTCFullYear()}-${p2(k.getUTCMonth() + 1)}`; const o = mo[key] = mo[key] || { i: 0, o: 0, c: 0 }; if (t.direction === "in") o.i += t.amount; else o.o += t.amount; if (t.category === "fine") o.c += t.fine_count; });
+  h += `<div class="card"><h2>월별 입출금</h2><table><tr><th>월</th><th>입금</th><th>출금</th><th>벌금횟수</th></tr>`;
+  Object.keys(mo).sort().reverse().forEach(k => h += `<tr><td>${k}</td><td class="in">${mo[k].i.toLocaleString()}</td><td class="out">${mo[k].o.toLocaleString()}</td><td>${mo[k].c}</td></tr>`);
+  $("#p-fee").innerHTML = h + `</table></div>`;
+}
+
+function mondayKey(d) {
+  const k = kst(d); const diff = (k.getUTCDay() + 6) % 7;
+  const m = new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - diff));
+  return m.getTime();
+}
+function renderWeek() {
+  const wk = {};
+  TX.filter(t => t.category === "fine").forEach(t => { const k = mondayKey(t.tx_at); const w = wk[k] = wk[k] || { amt: 0, cnt: 0, who: {} }; w.amt += t.amount; w.cnt += t.fine_count; const n = mname(t.member_id); w.who[n] = (w.who[n] || 0) + t.fine_count; });
+  let h = `<div class="card"><h2>주차별 벌금 (월~일)</h2>`;
+  const keys = Object.keys(wk).map(Number).sort((a, b) => b - a);
+  if (!keys.length) h += `<div class="empty">벌금 내역이 없어요</div>`;
+  keys.forEach(k => {
+    const s = new Date(k), e = new Date(k + 6 * 864e5), w = wk[k];
+    const lab = `${s.getUTCMonth() + 1}/${s.getUTCDate()} ~ ${e.getUTCMonth() + 1}/${e.getUTCDate()}`;
+    h += `<div class="week"><div class="hd"><span>${lab}</span><span>${won(w.amt)} · ${w.cnt}회</span></div><div class="chips">${Object.entries(w.who).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<span class="chip">${esc(n)}${c > 1 ? " ×" + c : ""}</span>`).join("")}</div></div>`;
+  });
+  $("#p-week").innerHTML = h + `</div>`;
+}
+
+function renderList() {
+  let h = `<div class="card"><h2>전체 거래내역</h2>`;
+  if (!TX.length) h += `<div class="empty">거래내역이 없어요</div>`;
+  TX.slice(0, 300).forEach(t => {
+    const sign = t.direction === "in" ? "+" : "-";
+    const cat = ADMIN ? `<select data-id="${t.id}" data-memo="${esc(t.memo)}" onchange="changeCat(this)">${Object.entries(CAT).map(([k, v]) => `<option value="${k}" ${k === t.category ? "selected" : ""}>${v}</option>`).join("")}</select>` : `<span class="tag ${t.category}">${CAT[t.category]}</span>`;
+    h += `<div class="row tx"><div class="name">${esc(t.memo || t.tx_type)}<small>${fmtDT(t.tx_at)} · 잔액 ${t.balance.toLocaleString()}</small></div>${cat}<div class="amt ${t.direction}">${sign}${t.amount.toLocaleString()}</div></div>`;
+  });
+  if (TX.length > 300) h += `<div class="sub" style="text-align:center;padding-top:8px">최근 300건만 표시</div>`;
+  $("#p-list").innerHTML = h + `</div>`;
+}
+async function changeCat(el) {
+  const { error } = await sb.rpc("admin_set_category", { pin: PIN, tx_id: +el.dataset.id, cat: el.value, member_name: el.dataset.memo });
+  if (error) { alert(error.message); return; }
+  await loadAll(); render();
+}
+
+function renderAdmin() {
+  if (!ADMIN) {
+    $("#p-admin").innerHTML = `<div class="card"><h2>관리자 로그인</h2><input id="pin" type="password" inputmode="numeric" placeholder="관리자 PIN"><button class="btn" onclick="login()">로그인</button><div id="lmsg" class="msg err"></div></div>`;
+    return;
+  }
+  const cnt = {}; TX.filter(t => t.category === "fine").forEach(t => cnt[t.member_id] = (cnt[t.member_id] || 0) + t.fine_count);
+  const opts = MEMBERS.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  $("#p-admin").innerHTML = `
+  <div class="card"><h2>📤 엑셀 업로드 (토스뱅크 거래내역)</h2>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" onchange="onFile(this.files[0])">
+  <div id="pv" class="msg"></div>
+  <button class="btn" id="goimp" disabled onclick="doImport()">DB에 저장</button>
+  <div class="sub" style="margin-top:8px">같은 거래는 다시 올려도 중복 저장되지 않아요. 입금은 모두 벌금(5,000원당 1회)으로, 이자입금은 이자로, 출금은 지출로 분류돼요.</div></div>
+  <div class="card"><h2>👥 멤버 관리</h2>
+  ${MEMBERS.map(m => `<div class="row"><div class="name">${esc(m.name)}<small>벌금 ${cnt[m.id] || 0}회${m.aliases.length ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</small></div><button class="btn gray" style="width:auto;margin:0;padding:6px 12px;font-size:13px" onclick="renameM(${m.id},'${esc(m.name)}')">이름변경</button></div>`).join("") || `<div class="empty">멤버 없음</div>`}
+  <h2 style="margin-top:14px">같은 사람 합치기 (입금자명이 다를 때)</h2>
+  <select id="mf">${opts}</select><div class="sub" style="margin:4px 0">↓ 이 사람을 아래로 합쳐요</div><select id="mt">${opts}</select>
+  <button class="btn" onclick="mergeM()">합치기</button><div id="mmsg" class="msg"></div></div>
+  <div class="card"><button class="btn gray" onclick="logout()">로그아웃</button></div>`;
+}
+async function login() {
+  const pin = $("#pin").value.trim();
+  const { data, error } = await sb.rpc("admin_check", { pin });
+  if (error || !data) { $("#lmsg").textContent = "PIN이 올바르지 않아요"; return; }
+  PIN = pin; ADMIN = true; sessionStorage.setItem("pin", pin); render();
+}
+function logout() { ADMIN = false; PIN = ""; sessionStorage.removeItem("pin"); render(); }
+async function renameM(id, old) {
+  const n = prompt("새 이름", old); if (!n || n === old) return;
+  const { error } = await sb.rpc("admin_rename_member", { pin: PIN, mid: id, new_name: n });
+  if (error) return alert(error.message);
+  await loadAll(); render();
+}
+async function mergeM() {
+  const f = +$("#mf").value, t = +$("#mt").value;
+  if (f === t) { $("#mmsg").textContent = "서로 다른 멤버를 골라주세요"; return; }
+  if (!confirm(`'${mname(f)}' → '${mname(t)}' 로 합칠까요?`)) return;
+  const { error } = await sb.rpc("admin_merge_member", { pin: PIN, from_id: f, to_id: t });
+  if (error) return alert(error.message);
+  await loadAll(); render();
+}
+
+function toDate(v) {
+  if (v instanceof Date) return new Date(v.getTime() - v.getTimezoneOffset() * 60000 + 0).toISOString().slice(0, 19);
+  if (typeof v === "number") { const o = XLSX.SSF.parse_date_code(v); return `${o.y}-${p2(o.m)}-${p2(o.d)}T${p2(o.H)}:${p2(o.M)}:${p2(Math.floor(o.S))}`; }
+  const m = String(v).match(/(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})[ T]*(\d{1,2})?:?(\d{2})?:?(\d{2})?/);
+  if (!m) return null;
+  return `${m[1]}-${p2(m[2])}-${p2(m[3])}T${p2(m[4] || 0)}:${p2(m[5] || 0)}:${p2(m[6] || 0)}`;
+}
+const toNum = v => typeof v === "number" ? v : Number(String(v ?? "").replace(/[^\d.\-]/g, "")) || 0;
+
+async function onFile(f) {
+  PARSED = []; $("#goimp").disabled = true;
+  if (!f) return;
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { type: "array", cellDates: false });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+    const norm = s => String(s).replace(/\s/g, "");
+    const hi = rows.findIndex(r => r.some(c => norm(c) === "거래일시"));
+    if (hi < 0) throw new Error("'거래 일시' 열을 찾지 못했어요. 토스뱅크 거래내역 파일이 맞나요?");
+    const col = {}; rows[hi].forEach((c, i) => { col[norm(c)] = i; });
+    const need = ["거래일시", "적요", "거래유형", "거래금액", "거래후잔액"];
+    const miss = need.filter(k => !(k in col));
+    if (miss.length) throw new Error("열을 찾지 못했어요: " + miss.join(", "));
+    for (const r of rows.slice(hi + 1)) {
+      const dt = toDate(r[col["거래일시"]]); if (!dt) continue;
+      PARSED.push({ tx_at: dt + "+09:00", memo: String(r[col["적요"]] ?? "").trim(), tx_type: String(r[col["거래유형"]] ?? "").trim(), institution: String(r[col["거래기관"]] ?? "").trim(), amount: toNum(r[col["거래금액"]]), balance: toNum(r[col["거래후잔액"]]) });
+    }
+    const ins = PARSED.filter(x => !x.tx_type.includes("출금"));
+    const fines = ins.filter(x => !x.tx_type.includes("이자") && x.amount % FINE_UNIT === 0);
+    $("#pv").className = "msg ok";
+    $("#pv").textContent = `읽은 거래 ${PARSED.length}건\n· 벌금 입금 ${fines.length}건 (${fines.reduce((s, x) => s + x.amount / FINE_UNIT, 0)}회)\n· 이자 ${PARSED.filter(x => x.tx_type.includes("이자")).length}건\n· 출금 ${PARSED.filter(x => x.tx_type.includes("출금")).length}건`;
+    $("#goimp").disabled = !PARSED.length;
+  } catch (e) { $("#pv").className = "msg err"; $("#pv").textContent = e.message; }
+}
+async function doImport() {
+  $("#goimp").disabled = true; let ins = 0, skip = 0;
+  try {
+    for (let i = 0; i < PARSED.length; i += 100) {
+      $("#pv").className = "msg"; $("#pv").textContent = `저장 중… ${Math.min(i + 100, PARSED.length)}/${PARSED.length}`;
+      const { data, error } = await sb.rpc("admin_import", { pin: PIN, rows: PARSED.slice(i, i + 100) });
+      if (error) throw error; ins += data.inserted; skip += data.skipped;
+    }
+    await loadAll(); render();
+    $("#pv").className = "msg ok"; $("#pv").textContent = `완료! 새로 저장 ${ins}건 · 이미 있어서 건너뜀 ${skip}건`;
+  } catch (e) { $("#pv").className = "msg err"; $("#pv").textContent = "저장 실패: " + e.message; }
+}
+
+(async () => {
+  try {
+    if (PIN) { const r = await sb.rpc("admin_check", { pin: PIN }); ADMIN = !r.error && !!r.data; }
+    await loadAll(); render();
+  } catch (e) {
+    $("#upd").textContent = "불러오기 실패: " + (e.message || e) + " (SQL을 먼저 실행했는지 확인해 주세요)";
+    renderAdmin();
+  }
+})();
+</script>
+</body>
+</html>

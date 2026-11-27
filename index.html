@@ -3,75 +3,392 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#F2F4F6">
 <title>운동모임 벌금·회비</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
+:root{
+  --bg:#F2F4F6; --bg2:#F7F8FA; --card:#FFFFFF;
+  --blue:#3182F6; --blue-d:#1B64DA; --blue-t:#EAF2FE;
+  --red:#F04452; --red-t:#FFF0F1;
+  --green:#00C471; --green-t:#E9F9F1;
+  --orange:#E86A17; --orange-t:#FFF3EA;
+  --t1:#191F28; --t2:#4E5968; --t3:#8B95A1;
+  --line:rgba(0,0,0,.04); --line2:#F2F4F6;
+  --r:20px;
+  --sh:0 1px 2px rgba(17,26,40,.03), 0 6px 20px -10px rgba(17,26,40,.10);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f3f4f6;color:#111827;padding-bottom:70px}
-header{background:#111827;color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:18px}
-header p{margin:4px 0 0;font-size:12px;color:#9ca3af}
-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;padding:10px 0 9px;font-size:11px;color:#6b7280}
-nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:1px}
-nav button.on{color:#2563eb;font-weight:700}
-main{padding:14px;max-width:560px;margin:0 auto}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.card h2{font-size:14px;margin:0 0 10px;color:#374151}
-.big{font-size:30px;font-weight:800}
-.sub{font-size:12px;color:#6b7280}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#f9fafb;border-radius:10px;padding:10px}
-.stat .n{font-size:17px;font-weight:700;margin-top:2px}
-.row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #f3f4f6;gap:10px}
-.row:last-child{border:0}
-.rank{width:28px;text-align:center;font-weight:800;color:#6b7280}
-.name{flex:1;font-weight:600}
-.name small{display:block;font-weight:400;color:#9ca3af;font-size:11px}
-.amt{font-weight:700;text-align:right}
-.amt small{display:block;font-weight:400;color:#9ca3af;font-size:11px}
-.bar{height:6px;border-radius:3px;background:#e5e7eb;margin-top:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:#ef4444}
-.in{color:#2563eb}.out{color:#dc2626}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #f3f4f6}
-th:first-child,td:first-child{text-align:left}
-th{color:#6b7280;font-weight:600;font-size:12px}
-input,select,button.btn{font-size:15px;padding:10px;border:1px solid #d1d5db;border-radius:10px;width:100%;background:#fff}
-button.btn{background:#2563eb;color:#fff;border:0;font-weight:700;margin-top:8px}
-button.btn.gray{background:#e5e7eb;color:#111827}
-button.btn:disabled{opacity:.5}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:8px;background:#e5e7eb;color:#374151}
-.tag.fine{background:#fee2e2;color:#b91c1c}.tag.interest{background:#dcfce7;color:#15803d}.tag.expense{background:#ffedd5;color:#c2410c}
-.msg{font-size:13px;margin-top:8px;white-space:pre-wrap}
-.err{color:#dc2626}.ok{color:#15803d}
-.hide{display:none}
-.tx select{width:auto;padding:4px;font-size:12px}
-.week{padding:10px 0;border-bottom:1px solid #f3f4f6}
-.week:last-child{border:0}
-.week .hd{display:flex;justify-content:space-between;font-weight:700}
-.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
-.chip{background:#fee2e2;color:#b91c1c;font-size:12px;padding:3px 8px;border-radius:10px}
-.empty{text-align:center;color:#9ca3af;padding:24px 0;font-size:14px}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--t1);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  letter-spacing:-.01em;
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
+svg{display:block}
+.hide{display:none!important}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(242,244,246,.82);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(0,0,0,.035);
+}
+.hd{max-width:500px;margin:0 auto;padding:14px 18px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hd h1{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+#upd{
+  margin-top:4px;font-size:11px;font-weight:500;color:var(--t3);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.sync{
+  flex:none;margin-top:1px;display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 9px 5px 8px;font-size:10.5px;font-weight:700;color:var(--t2);
+  box-shadow:0 1px 2px rgba(17,26,40,.04);
+}
+.sync i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,196,113,.14)}
+.sync.err{color:var(--red)}
+.sync.err i{background:var(--red);box-shadow:0 0 0 3px rgba(240,68,82,.14)}
+.sync.wait i{background:#C9CED6;box-shadow:0 0 0 3px rgba(139,149,161,.12)}
+
+/* ---------- layout ---------- */
+main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px;margin-bottom:12px;box-shadow:var(--sh);
+}
+.card.tight{padding:16px}
+.c-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.c-hd h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.c-sub{font-size:11px;font-weight:600;color:var(--t3)}
+.sec-note{font-size:11.5px;font-weight:600;color:var(--t3);padding:0 4px 8px}
+.empty{text-align:center;color:var(--t3);font-size:13px;font-weight:500;padding:26px 0 22px}
+.empty svg{margin:0 auto 8px;opacity:.5}
+
+/* ---------- rank ---------- */
+.hero{position:relative;overflow:hidden}
+.hero:after{
+  content:"";position:absolute;right:-60px;top:-80px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(49,130,246,.10),rgba(49,130,246,0) 70%);pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lbl{font-size:12.5px;font-weight:700;color:var(--t2)}
+.unit{font-size:10.5px;font-weight:600;color:var(--t3);background:var(--bg2);border-radius:999px;padding:4px 9px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.15;margin-top:10px}
+.big span{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-left:2px;color:var(--t2)}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:11.5px;font-weight:600;color:var(--t3)}
+.hero-foot .sep{width:3px;height:3px;border-radius:50%;background:#D5DAE0}
+
+.podium{display:flex;align-items:flex-end;gap:8px;padding-top:4px;margin-bottom:-18px}
+.pod{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pod.first{flex:1.14}
+.pod-av{position:relative;margin-bottom:8px}
+.av{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;
+  font-size:14px;font-weight:800;letter-spacing:-.02em;flex:none;user-select:none;
+}
+.pod .av{width:46px;height:46px;font-size:16px;box-shadow:0 0 0 3px #fff,0 4px 12px -4px rgba(17,26,40,.18)}
+.pod.first .av{width:54px;height:54px;font-size:18px;box-shadow:0 0 0 4px #fff,0 6px 16px -6px rgba(49,130,246,.5)}
+.md{
+  position:absolute;right:-3px;bottom:-1px;width:17px;height:17px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:800;font-style:normal;color:#fff;
+  box-shadow:0 0 0 2px #fff;
+}
+.md1{background:linear-gradient(135deg,#FFC14D,#F59F00)}
+.md2{background:linear-gradient(135deg,#B7C0CB,#8B95A1)}
+.md3{background:linear-gradient(135deg,#D9A380,#B5724A)}
+.pod-nm{font-size:12px;font-weight:700;color:var(--t1);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-amt{font-size:13px;font-weight:800;color:var(--t1);margin-top:2px;letter-spacing:-.03em}
+.pod-amt span{font-size:10px;font-weight:700;color:var(--t3);margin-left:1px}
+.pod-cnt{font-size:10.5px;font-weight:600;color:var(--t3);margin-top:1px}
+.pod-bar{width:100%;margin-top:10px;border-radius:12px 12px 0 0}
+.pb1{height:54px;background:linear-gradient(180deg,#5C9CFA,#3182F6)}
+.pb2{height:40px;background:linear-gradient(180deg,#E6EAEF,#D5DBE2)}
+.pb3{height:30px;background:linear-gradient(180deg,#F4E6DB,#EBD6C6)}
+
+.rank-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line2)}
+.rank-row:first-of-type{border-top:0;padding-top:2px}
+.rno{width:16px;flex:none;font-size:12px;font-weight:700;color:var(--t3);text-align:center}
+.rmid{flex:1;min-width:0}
+.r-top{display:flex;align-items:baseline;gap:6px}
+.rnm{font-size:13.5px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlast{font-size:10.5px;font-weight:500;color:var(--t3);flex:none}
+.bar{height:5px;border-radius:99px;background:#EFF1F4;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB0FB,#3182F6);transition:width .5s ease}
+.ramt{flex:none;text-align:right;font-size:13px;font-weight:800;letter-spacing:-.03em}
+.ramt small{display:block;font-size:10.5px;font-weight:600;color:var(--t3);margin-top:1px}
+
+/* ---------- fee ---------- */
+.hero-fee{
+  position:relative;overflow:hidden;border:0;color:#fff;
+  background:linear-gradient(140deg,#3E8CF8 0%,#3182F6 45%,#1B64DA 100%);
+  box-shadow:0 10px 24px -12px rgba(49,130,246,.65);
+}
+.hero-fee:before{
+  content:"";position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
+}
+.hf-lbl{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.82)}
+.hf-amt{font-size:34px;font-weight:800;letter-spacing:-.045em;margin-top:8px;line-height:1.15}
+.hf-amt span{font-size:18px;font-weight:700;margin-left:2px;color:rgba(255,255,255,.85)}
+.hf-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:1}
+.hf-chip{
+  font-size:10.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.17);
+  border-radius:999px;padding:4px 9px;backdrop-filter:blur(4px);white-space:nowrap;
+}
+.spark{width:100%;height:54px;margin-top:10px;display:block;position:relative;z-index:1}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg2);border-radius:16px;padding:13px 14px}
+.tile-top{display:flex;align-items:center;gap:7px}
+.ico{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:14px;height:14px}
+.ico.blue{background:var(--blue-t);color:var(--blue)}
+.ico.green{background:var(--green-t);color:var(--green)}
+.ico.red{background:var(--red-t);color:var(--red)}
+.ico.gray{background:#EDEFF3;color:var(--t2)}
+.tile-lbl{font-size:11px;font-weight:700;color:var(--t2)}
+.tile-num{font-size:15.5px;font-weight:800;letter-spacing:-.03em;margin-top:7px}
+.tile-num span{font-size:10.5px;font-weight:700;color:var(--t3);margin-left:1px}
+.tile-num.in{color:var(--blue-d)} .tile-num.out{color:var(--red)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{font-size:10.5px;font-weight:700;color:var(--t3);text-align:right;padding:0 0 8px;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th:nth-child(3),.tbl td:nth-child(3){padding-right:14px}
+.tbl td{padding:10px 0;border-top:1px solid var(--line2);text-align:right;font-weight:600;color:var(--t1);white-space:nowrap}
+.tbl td.m{color:var(--t2);font-weight:700}
+.tbl td.in{color:var(--blue-d)}
+.tbl td.out{color:var(--red)}
+.tbl td.c{color:var(--t3);font-weight:600;font-size:11.5px}
+.tbl tr.now td{background:#F3F8FF}
+.tbl tr.now td:first-child{background:#F3F8FF;border-radius:10px 0 0 10px}
+.tbl tr.now td:last-child{background:#F3F8FF;border-radius:0 10px 10px 0}
+.tbl tr.now td:first-child{color:var(--blue-d)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- week ---------- */
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(17,26,40,.03)}
+.wk.now{border-color:rgba(49,130,246,.3);box-shadow:0 4px 16px -10px rgba(49,130,246,.6)}
+.wk-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wk-l{display:flex;align-items:center;gap:6px;min-width:0}
+.wk-l b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.wk-amt{font-size:14px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.wk-meta{font-size:11px;font-weight:600;color:var(--t3);margin-top:3px}
+.badge{font-size:9.5px;font-weight:800;padding:3px 6px;border-radius:6px;flex:none}
+.badge.now{background:var(--blue-t);color:var(--blue-d)}
+.chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);color:var(--t2);font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:999px}
+.chip b{font-size:10.5px;font-weight:800;color:var(--red);background:var(--red-t);border-radius:99px;padding:1px 5px}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:#C9CED6}
+.morebtn{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;font-size:13px;font-weight:800;color:var(--t2);margin-top:2px;box-shadow:0 1px 2px rgba(17,26,40,.03)}
+
+/* ---------- list ---------- */
+.search{position:relative;margin-bottom:10px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--t3);pointer-events:none}
+.search input{
+  width:100%;border:1px solid transparent;background:var(--bg);border-radius:14px;
+  padding:11px 38px 11px 37px;font-size:13.5px;font-weight:600;color:var(--t1);outline:none;
+  font-family:inherit;transition:.15s;
+}
+.search input::placeholder{color:var(--t3);font-weight:500}
+.search input::-webkit-search-decoration,.search input::-webkit-search-cancel-button,.search input::-webkit-search-results-button{-webkit-appearance:none;display:none}
+.search input:focus{background:#fff;border-color:rgba(49,130,246,.45);box-shadow:0 0 0 3px rgba(49,130,246,.10)}
+.qclr{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border:0;border-radius:50%;background:#E3E6EA;color:#fff;
+  display:none;align-items:center;justify-content:center;padding:0;
+}
+.qclr svg{position:static;width:12px;height:12px;color:#fff;transform:none}
+.qclr.show{display:flex}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:0 0 2px;margin-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fchip{
+  flex:none;border:0;background:var(--bg);color:var(--t2);
+  font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;
+  transition:.15s;
+}
+.fchip em{font-style:normal;font-weight:700;font-size:10px;color:var(--t3);margin-left:3px}
+.fchip.on{background:var(--blue);color:#fff}
+.fchip.on em{color:rgba(255,255,255,.8)}
+.res{font-size:10.5px;font-weight:700;color:var(--t3);padding:10px 2px 2px;text-align:right}
+
+.trow{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line2)}
+.trow:first-child{border-top:0}
+.dir{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.dir svg{width:15px;height:15px}
+.dir.in{background:var(--blue-t);color:var(--blue-d)}
+.dir.out{background:var(--red-t);color:var(--red)}
+.tmid{flex:1;min-width:0}
+.tmem{font-size:13.5px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsub{font-size:10.5px;font-weight:500;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tright{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tamt{font-size:13.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.tamt.in{color:var(--blue-d)} .tamt.out{color:var(--red)}
+.tag{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.tag.fine{background:var(--red-t);color:var(--red)}
+.tag.interest{background:var(--green-t);color:#009B5C}
+.tag.expense{background:var(--orange-t);color:var(--orange)}
+.tag.other{background:var(--bg);color:var(--t2)}
+.catsel{
+  -webkit-appearance:none;appearance:none;border:1px solid rgba(0,0,0,.07);background:#fff;
+  border-radius:7px;padding:3px 16px 3px 6px;font-size:10.5px;font-weight:700;color:var(--t2);
+  font-family:inherit;outline:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;background-size:9px;
+}
+.more{text-align:center;font-size:11px;font-weight:600;color:var(--t3);padding:12px 0 2px}
+
+/* ---------- admin ---------- */
+.lock-wrap{text-align:center;padding:8px 0 4px}
+.lock-ico{
+  width:52px;height:52px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+  background:var(--blue-t);color:var(--blue);
+}
+.lock-ico svg{width:25px;height:25px}
+.lock-t{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.lock-s{font-size:11.5px;font-weight:500;color:var(--t3);margin-top:5px;line-height:1.45}
+.field{position:relative;margin-top:16px}
+.field input{
+  width:100%;border:1px solid rgba(0,0,0,.07);background:var(--bg);border-radius:14px;
+  padding:14px 16px;font-size:16px;font-weight:700;letter-spacing:.2em;color:var(--t1);
+  outline:none;font-family:inherit;text-align:center;transition:.15s;
+}
+.field input::placeholder{letter-spacing:0;font-weight:500;color:var(--t3);font-size:13px}
+.field input:focus{background:#fff;border-color:rgba(49,130,246,.45);box-shadow:0 0 0 3px rgba(49,130,246,.10)}
+.btn{
+  width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;
+  font-size:14.5px;font-weight:800;padding:14px;margin-top:10px;transition:.15s;letter-spacing:-.01em;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{background:#D9DEE5;color:#fff;cursor:default}
+.btn.ghost{background:#E7EAEE;color:var(--t2);margin-top:0}
+.btn.line{background:#fff;color:var(--t2);border:1px solid rgba(0,0,0,.07)}
+.msg{font-size:12px;font-weight:600;line-height:1.5;margin-top:10px;white-space:pre-wrap}
+.msg:empty{display:none}
+.err{color:var(--red)} .ok{color:#009B5C}
+.pv:not(:empty){background:var(--bg2);border-radius:12px;padding:11px 13px}
+.fname{font-size:11px;font-weight:700;color:var(--blue-d);margin-top:10px;word-break:break-all}
+.fname:empty{display:none}
+.drop{
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+  border:1.5px dashed #D5DAE0;border-radius:16px;background:var(--bg2);
+  padding:22px 14px;cursor:pointer;transition:.15s;
+}
+.drop:hover,.drop.over{border-color:var(--blue);background:var(--blue-t)}
+.drop .dico{width:40px;height:40px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:4px;box-shadow:0 1px 3px rgba(17,26,40,.06)}
+.drop b{font-size:13.5px;font-weight:800;color:var(--t1)}
+.drop span{font-size:11px;font-weight:500;color:var(--t3)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
+.hint{font-size:11px;font-weight:500;color:var(--t3);line-height:1.55;margin-top:10px}
+
+.mrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line2)}
+.mrow:first-of-type{border-top:0;padding-top:0}
+.mmid{flex:1;min-width:0}
+.mnm{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmeta{font-size:10.5px;font-weight:500;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mact{display:flex;gap:5px;flex:none}
+.mini{
+  border:0;background:var(--bg);color:var(--t2);border-radius:9px;
+  font-size:11px;font-weight:700;padding:7px 9px;white-space:nowrap;
+}
+.mini.danger{color:var(--red);background:var(--red-t)}
+
+.merge-row{display:flex;align-items:center;gap:8px}
+.merge-row .sel{flex:1;min-width:0}
+.sel{
+  -webkit-appearance:none;appearance:none;width:100%;border:1px solid rgba(0,0,0,.07);
+  background:#fff;border-radius:12px;padding:11px 30px 11px 12px;font-size:13px;font-weight:700;
+  color:var(--t1);font-family:inherit;outline:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:13px;
+}
+.sel:focus{border-color:rgba(49,130,246,.45);box-shadow:0 0 0 3px rgba(49,130,246,.10)}
+.arrow{flex:none;color:var(--t3)}
+.arrow svg{width:16px;height:16px}
+.merge-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--t3);margin:2px 0 8px}
+.merge-note svg{width:13px;height:13px}
+.logout-row{margin-top:2px}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  width:calc(100% - 32px);max-width:468px;display:flex;gap:2px;padding:6px;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(0,0,0,.05);border-radius:22px;
+  box-shadow:0 12px 32px -8px rgba(23,36,53,.22),0 2px 6px rgba(23,36,53,.05);
+  z-index:30;
+}
+nav button{
+  flex:1;min-width:0;border:0;background:none;border-radius:17px;
+  padding:7px 0 6px;color:var(--t3);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10px;font-weight:700;letter-spacing:-.02em;transition:background .18s,color .18s;
+}
+nav button svg{width:21px;height:21px;transition:transform .18s}
+nav button.on{color:var(--blue);background:var(--blue-t)}
+nav button.on svg{transform:translateY(-.5px)}
+nav button:active svg{transform:scale(.92)}
+@media (min-width:560px){
+  main{padding-top:18px}
+  .big,.hf-amt{font-size:38px}
+  nav{max-width:468px}
+}
 </style>
 </head>
 <body>
-<header><h1>🏋️ 운동모임 벌금·회비</h1><p id="upd">불러오는 중…</p></header>
+<header>
+  <div class="hd">
+    <div>
+      <h1>운동모임 벌금·회비</h1>
+      <p id="upd">불러오는 중…</p>
+    </div>
+    <span class="sync wait" id="sync"><i></i><span id="synct">연결 중</span></span>
+  </div>
+</header>
 <main>
-<section id="p-rank"></section>
+<section id="p-rank">
+  <div class="card hero"><div class="hero-top"><span class="lbl">누적 벌금</span><span class="unit">1회 5,000원</span></div><div class="big" style="color:#D9DEE5">0<span>원</span></div></div>
+</section>
 <section id="p-fee" class="hide"></section>
 <section id="p-week" class="hide"></section>
 <section id="p-list" class="hide"></section>
 <section id="p-admin" class="hide"></section>
 </main>
 <nav>
-<button data-p="rank" class="on"><b>🏆</b>벌금랭킹</button>
-<button data-p="fee"><b>💰</b>회비</button>
-<button data-p="week"><b>📅</b>주차별</button>
-<button data-p="list"><b>🧾</b>내역</button>
-<button data-p="admin"><b>🔐</b>관리</button>
+  <button data-p="rank" class="on" aria-label="벌금랭킹">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3.5a5 5 0 0 1-10 0V4Z"/><path d="M7 5.5H4.6a2.4 2.4 0 0 0 0 4.8H7"/><path d="M17 5.5h2.4a2.4 2.4 0 0 1 0 4.8H17"/><path d="M12 12.5V17"/><path d="M9 20h6"/></svg>
+    <span>벌금랭킹</span>
+  </button>
+  <button data-p="fee" aria-label="회비">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="14" rx="3.4"/><path d="M3 10h18"/><circle cx="16.6" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
+    <span>회비</span>
+  </button>
+  <button data-p="week" aria-label="주차별">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.2"/><path d="M3.5 10h17"/><path d="M8 3.5V7M16 3.5V7"/><path d="M8 14h2M14 14h2M8 17h2M14 17h2"/></svg>
+    <span>주차별</span>
+  </button>
+  <button data-p="list" aria-label="내역">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.9-3 1.9-3-1.9-3 1.9v-17Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg>
+    <span>내역</span>
+  </button>
+  <button data-p="admin" aria-label="관리">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg>
+    <span>관리</span>
+  </button>
 </nav>
 <script>
 const SUPABASE_URL = "https://luibnuxikbrfwenunwxv.supabase.co";
@@ -80,19 +397,48 @@ const FINE_UNIT = 5000;
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let TX = [], MEMBERS = [], PIN = sessionStorage.getItem("pin") || "", ADMIN = false, PARSED = [];
+let FILTER = "all", Q = "", WEEK_ALL = false; const WEEK_LIMIT = 12;
 const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
 const won = n => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("ko-KR") + "원";
+const num = n => Math.abs(n).toLocaleString("ko-KR");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const kst = d => new Date(new Date(d).getTime() + 9 * 3600e3);
 const p2 = n => String(n).padStart(2, "0");
 const fmtDT = d => { const k = kst(d); return `${k.getUTCFullYear()}.${p2(k.getUTCMonth() + 1)}.${p2(k.getUTCDate())} ${p2(k.getUTCHours())}:${p2(k.getUTCMinutes())}`; };
 const CAT = { fine: "벌금", interest: "이자", expense: "지출", other: "기타" };
+const AV = [["#E8F1FE","#1B64DA"],["#E9F9F1","#009B5C"],["#F1EDFE","#6B4EE6"],["#FFF2E8","#D9661B"],["#FFEEF0","#E5484D"],["#E4F6F8","#0E8C99"],["#EFF1F4","#4E5968"],["#FFF6E0","#B07A00"],["#FDEDF7","#C4379B"]];
+const avStyle = id => { const [b,c] = AV[(Math.abs(+id)||0) % AV.length]; return `background:${b};color:${c}`; };
+const init1 = s => String(s || "?").trim().charAt(0) || "?";
+
+const IC = {
+  down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10"/><path d="M17 10v7h-7"/></svg>`,
+  up: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7"/><path d="M7 14V7h7"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>`,
+  close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10.5" rx="3.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+  upload: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="M7.5 9.5L12 5l4.5 4.5"/><path d="M4.5 15v2.5A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>`,
+  arrowR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 7l5 5-5 5"/></svg>`,
+  tileIn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10"/><path d="M17 10v7h-7"/></svg>`,
+  tileOut: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17L7 7"/><path d="M7 14V7h7"/></svg>`,
+  pct: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>`,
+  empty: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5h7"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>`
+};
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll("main section").forEach(s => s.classList.add("hide"));
   $("#p-" + b.dataset.p).classList.remove("hide");
+  window.scrollTo({ top: 0 });
 });
+
+function setSync(state, label) {
+  const el = $("#sync"); if (!el) return;
+  el.classList.toggle("err", state === "err");
+  el.classList.toggle("wait", state === "wait");
+  $("#synct").textContent = label;
+}
 
 async function loadAll() {
   let all = [], from = 0;
@@ -113,6 +459,7 @@ const mname = id => (MEMBERS.find(m => m.id === id) || {}).name || "(미지정)"
 function render() {
   renderRank(); renderFee(); renderWeek(); renderList(); renderAdmin();
   $("#upd").textContent = TX.length ? `최근 거래 ${fmtDT(TX[0].tx_at)} · 총 ${TX.length}건` : "아직 데이터가 없어요. 관리 탭에서 엑셀을 올려주세요.";
+  setSync("ok", "동기화됨");
 }
 
 function renderRank() {
@@ -121,31 +468,115 @@ function renderRank() {
   fines.forEach(t => { const k = t.member_id; (by[k] = by[k] || { id: k, cnt: 0, amt: 0, last: t.tx_at }).cnt += t.fine_count; by[k].amt += t.amount; if (t.tx_at > by[k].last) by[k].last = t.tx_at; });
   const list = Object.values(by).sort((a, b) => b.amt - a.amt || b.cnt - a.cnt);
   const total = list.reduce((s, x) => s + x.amt, 0), max = list.length ? list[0].amt : 1;
-  const medal = ["🥇", "🥈", "🥉"];
-  let h = `<div class="card"><h2>누적 벌금 총액</h2><div class="big">${won(total)}</div><div class="sub">${list.reduce((s, x) => s + x.cnt, 0)}회 · 벌금 ${won(FINE_UNIT)} 기준</div></div>`;
-  h += `<div class="card"><h2>🏆 벌금 랭킹 (많이 낸 순)</h2>`;
-  if (!list.length) h += `<div class="empty">벌금 내역이 없어요</div>`;
-  list.forEach((x, i) => {
-    h += `<div class="row"><div class="rank">${medal[i] || i + 1}</div><div class="name">${esc(mname(x.id))}<small>최근 ${fmtDT(x.last).slice(0, 10)}</small><div class="bar"><i style="width:${Math.round(x.amt / max * 100)}%"></i></div></div><div class="amt">${won(x.amt)}<small>${x.cnt}회</small></div></div>`;
+  const cntAll = list.reduce((s, x) => s + x.cnt, 0);
+
+  let h = `<div class="card hero">
+    <div class="hero-top"><span class="lbl">누적 벌금</span><span class="unit">1회 ${num(FINE_UNIT)}원 기준</span></div>
+    <div class="big">${num(total)}<span>원</span></div>
+    <div class="hero-foot"><span>총 ${cntAll}회</span><span class="sep"></span><span>${list.length}명 참여</span>${list.length ? `<span class="sep"></span><span>1인 평균 ${num(Math.round(total / list.length))}원</span>` : ""}</div>
+  </div>`;
+
+  if (!list.length) {
+    $("#p-rank").innerHTML = h + `<div class="card"><div class="empty">${IC.empty}벌금 내역이 없어요</div></div>`;
+    return;
+  }
+
+  const top = list.slice(0, 3);
+  h += `<div class="card"><div class="c-hd"><h2>벌금 랭킹 TOP ${top.length}</h2><span class="c-sub">많이 낸 순</span></div><div class="podium">`;
+  [1, 0, 2].forEach(i => {
+    if (!top[i]) return;
+    const x = top[i];
+    h += `<div class="pod${i === 0 ? " first" : ""}">
+      <div class="pod-av"><span class="av" style="${avStyle(x.id)}">${esc(init1(mname(x.id)))}</span><i class="md md${i + 1}">${i + 1}</i></div>
+      <div class="pod-nm">${esc(mname(x.id))}</div>
+      <div class="pod-amt">${num(x.amt)}<span>원</span></div>
+      <div class="pod-cnt">${x.cnt}회</div>
+      <div class="pod-bar pb${i + 1}"></div>
+    </div>`;
   });
-  $("#p-rank").innerHTML = h + `</div>`;
+  h += `</div></div>`;
+
+  const rest = list.slice(3);
+  if (rest.length) {
+    h += `<div class="card"><div class="c-hd"><h2>전체 순위</h2><span class="c-sub">${list.length}명</span></div>`;
+    rest.forEach((x, i) => {
+      h += `<div class="rank-row">
+        <div class="rno">${i + 4}</div>
+        <span class="av" style="${avStyle(x.id)}">${esc(init1(mname(x.id)))}</span>
+        <div class="rmid">
+          <div class="r-top"><span class="rnm">${esc(mname(x.id))}</span><span class="rlast">최근 ${fmtDT(x.last).slice(5, 10)}</span></div>
+          <div class="bar"><i style="width:${Math.max(3, Math.round(x.amt / max * 100))}%"></i></div>
+        </div>
+        <div class="ramt">${num(x.amt)}원<small>${x.cnt}회</small></div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+  $("#p-rank").innerHTML = h;
+}
+
+function monthly() {
+  const mo = {};
+  TX.forEach(t => {
+    const k = kst(t.tx_at); const key = `${k.getUTCFullYear()}-${p2(k.getUTCMonth() + 1)}`;
+    const o = mo[key] = mo[key] || { i: 0, o: 0, c: 0, bal: t.balance, last: t.tx_at };
+    if (t.tx_at > o.last) { o.bal = t.balance; o.last = t.tx_at; }
+    if (t.direction === "in") o.i += t.amount; else o.o += t.amount;
+    if (t.category === "fine") o.c += t.fine_count;
+  });
+  return Object.keys(mo).sort().map(k => Object.assign({ k }, mo[k]));
+}
+
+function sparkSVG() {
+  const s = monthly();
+  if (s.length < 2) return "";
+  const bal = s.map(x => x.bal), min = Math.min(...bal), max = Math.max(...bal), span = (max - min) || 1;
+  const W = 300, H = 54, PX = 4, PY = 8;
+  const pts = bal.map((v, i) => [PX + i * (W - 2 * PX) / (bal.length - 1), H - PY - ((v - min) / span) * (H - 2 * PY)]);
+  const line = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const area = `M${pts[0][0].toFixed(1)},${H} L` + pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L") + ` L${pts[pts.length - 1][0].toFixed(1)},${H} Z`;
+  const e = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${area}" fill="url(#sg)"/>
+    <polyline points="${line}" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3" fill="#fff"/>
+  </svg>`;
 }
 
 function renderFee() {
   const bal = TX.length ? TX[0].balance : 0;
   const sum = c => TX.filter(t => t.category === c).reduce((s, t) => s + t.amount, 0);
   const fine = sum("fine"), other = sum("other"), interest = sum("interest"), exp = sum("expense");
-  let h = `<div class="card"><h2>현재 모임 통장 잔액</h2><div class="big">${won(bal)}</div></div>`;
-  h += `<div class="card"><h2>누적 수입 · 지출</h2><div class="grid">
-  <div class="stat"><div class="sub">벌금 수입</div><div class="n in">${won(fine)}</div></div>
-  <div class="stat"><div class="sub">이자 수입</div><div class="n in">${won(interest)}</div></div>
-  <div class="stat"><div class="sub">기타 입금</div><div class="n in">${won(other)}</div></div>
-  <div class="stat"><div class="sub">지출(출금)</div><div class="n out">${won(exp)}</div></div></div></div>`;
-  const mo = {};
-  TX.forEach(t => { const k = kst(t.tx_at); const key = `${k.getUTCFullYear()}-${p2(k.getUTCMonth() + 1)}`; const o = mo[key] = mo[key] || { i: 0, o: 0, c: 0 }; if (t.direction === "in") o.i += t.amount; else o.o += t.amount; if (t.category === "fine") o.c += t.fine_count; });
-  h += `<div class="card"><h2>월별 입출금</h2><table><tr><th>월</th><th>입금</th><th>출금</th><th>벌금횟수</th></tr>`;
-  Object.keys(mo).sort().reverse().forEach(k => h += `<tr><td>${k}</td><td class="in">${mo[k].i.toLocaleString()}</td><td class="out">${mo[k].o.toLocaleString()}</td><td>${mo[k].c}</td></tr>`);
-  $("#p-fee").innerHTML = h + `</table></div>`;
+
+  const now = kst(new Date());
+  const curKey = `${now.getUTCFullYear()}-${p2(now.getUTCMonth() + 1)}`;
+  const mo = monthly();
+  const thisMo = mo.find(x => x.k === curKey);
+  const lastTx = TX.length ? fmtDT(TX[0].tx_at).slice(5) : "-";
+
+  let h = `<div class="card hero-fee">
+    <div class="hf-lbl">모임 통장 잔액</div>
+    <div class="hf-amt">${num(bal)}<span>원</span></div>
+    <div class="hf-row">${thisMo ? `<span class="hf-chip">이번 달 벌금 ${thisMo.c}회</span><span class="hf-chip">이번 달 입금 +${num(thisMo.i)}원</span>` : `<span class="hf-chip">최근 거래 ${lastTx}</span>`}</div>
+    ${sparkSVG()}
+  </div>`;
+
+  h += `<div class="card"><div class="c-hd"><h2>누적 수입 · 지출</h2><span class="c-sub">전체 기간</span></div><div class="tiles">
+    <div class="tile"><div class="tile-top"><span class="ico blue">${IC.tileIn}</span><span class="tile-lbl">벌금 수입</span></div><div class="tile-num in">${num(fine)}<span>원</span></div></div>
+    <div class="tile"><div class="tile-top"><span class="ico green">${IC.pct}</span><span class="tile-lbl">이자 수입</span></div><div class="tile-num in">${num(interest)}<span>원</span></div></div>
+    <div class="tile"><div class="tile-top"><span class="ico gray">${IC.plus}</span><span class="tile-lbl">기타 입금</span></div><div class="tile-num in">${num(other)}<span>원</span></div></div>
+    <div class="tile"><div class="tile-top"><span class="ico red">${IC.tileOut}</span><span class="tile-lbl">지출</span></div><div class="tile-num out">${num(exp)}<span>원</span></div></div>
+  </div></div>`;
+
+  h += `<div class="card"><div class="c-hd"><h2>월별 입출금</h2><span class="c-sub">최근 ${mo.length}개월</span></div><div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>월</th><th>입금</th><th>출금</th><th>벌금</th></tr></thead><tbody>`;
+  mo.slice().reverse().forEach(x => {
+    const [y, m] = x.k.split("-");
+    h += `<tr class="${x.k === curKey ? "now" : ""}"><td class="m">${y.slice(2)}.${m}</td><td class="in">${x.i ? "+" + x.i.toLocaleString() : "-"}</td><td class="out">${x.o ? "-" + x.o.toLocaleString() : "-"}</td><td class="c">${x.c}회</td></tr>`;
+  });
+  h += `</tbody></table></div></div>`;
+  $("#p-fee").innerHTML = h;
 }
 
 function mondayKey(d) {
@@ -156,27 +587,84 @@ function mondayKey(d) {
 function renderWeek() {
   const wk = {};
   TX.filter(t => t.category === "fine").forEach(t => { const k = mondayKey(t.tx_at); const w = wk[k] = wk[k] || { amt: 0, cnt: 0, who: {} }; w.amt += t.amount; w.cnt += t.fine_count; const n = mname(t.member_id); w.who[n] = (w.who[n] || 0) + t.fine_count; });
-  let h = `<div class="card"><h2>주차별 벌금 (월~일)</h2>`;
   const keys = Object.keys(wk).map(Number).sort((a, b) => b - a);
-  if (!keys.length) h += `<div class="empty">벌금 내역이 없어요</div>`;
-  keys.forEach(k => {
+  const curWeek = mondayKey(new Date());
+  const totalAmt = keys.reduce((s, k) => s + wk[k].amt, 0);
+  const totalCnt = keys.reduce((s, k) => s + wk[k].cnt, 0);
+
+  let h = `<div class="card tight hero"><div class="hero-top"><span class="lbl">주차별 벌금</span><span class="unit">월~일 기준</span></div>
+    <div class="big" style="font-size:26px">${keys.length}주<span> · ${totalCnt}회</span></div>
+    <div class="hero-foot"><span>주평균 ${keys.length ? (totalCnt / keys.length).toFixed(1) : 0}회</span><span class="sep"></span><span>총 ${num(totalAmt)}원</span></div></div>`;
+
+  if (!keys.length) h += `<div class="card"><div class="empty">${IC.empty}벌금 내역이 없어요</div></div>`;
+  const shown = WEEK_ALL ? keys : keys.slice(0, WEEK_LIMIT);
+  h += `<div class="sec-note">${WEEK_ALL ? "전체 " + keys.length + "주" : "최근 " + shown.length + "주"} · 최신순</div>`;
+  shown.forEach(k => {
     const s = new Date(k), e = new Date(k + 6 * 864e5), w = wk[k];
-    const lab = `${s.getUTCMonth() + 1}/${s.getUTCDate()} ~ ${e.getUTCMonth() + 1}/${e.getUTCDate()}`;
-    h += `<div class="week"><div class="hd"><span>${lab}</span><span>${won(w.amt)} · ${w.cnt}회</span></div><div class="chips">${Object.entries(w.who).sort((a, b) => b[1] - a[1]).map(([n, c]) => `<span class="chip">${esc(n)}${c > 1 ? " ×" + c : ""}</span>`).join("")}</div></div>`;
+    const lab = `${s.getUTCMonth() + 1}.${s.getUTCDate()} ~ ${e.getUTCMonth() + 1}.${e.getUTCDate()}`;
+    const who = Object.entries(w.who).sort((a, b) => b[1] - a[1]);
+    h += `<div class="wk${k === curWeek ? " now" : ""}">
+      <div class="wk-hd"><div class="wk-l"><b>${lab}</b>${k === curWeek ? `<span class="badge now">이번 주</span>` : ""}</div><div class="wk-amt">${num(w.amt)}원</div></div>
+      <div class="wk-meta">${w.cnt}회 · ${who.length}명</div>
+      <div class="chips">${who.map(([n, c]) => `<span class="chip">${esc(n)}<b>×${c}</b></span>`).join("")}</div>
+    </div>`;
   });
-  $("#p-week").innerHTML = h + `</div>`;
+  if (!WEEK_ALL && keys.length > WEEK_LIMIT) h += `<button class="morebtn" onclick="showAllWeeks()">이전 ${keys.length - WEEK_LIMIT}주 더 보기</button>`;
+  $("#p-week").innerHTML = h;
+}
+function showAllWeeks() { WEEK_ALL = true; renderWeek();
 }
 
 function renderList() {
-  let h = `<div class="card"><h2>전체 거래내역</h2>`;
-  if (!TX.length) h += `<div class="empty">거래내역이 없어요</div>`;
-  TX.slice(0, 300).forEach(t => {
-    const sign = t.direction === "in" ? "+" : "-";
-    const cat = ADMIN ? `<select data-id="${t.id}" data-memo="${esc(t.memo)}" onchange="changeCat(this)">${Object.entries(CAT).map(([k, v]) => `<option value="${k}" ${k === t.category ? "selected" : ""}>${v}</option>`).join("")}</select>` : `<span class="tag ${t.category}">${CAT[t.category]}</span>`;
-    h += `<div class="row tx"><div class="name">${esc(t.memo || t.tx_type)}<small>${fmtDT(t.tx_at)} · 잔액 ${t.balance.toLocaleString()}</small></div>${cat}<div class="amt ${t.direction}">${sign}${t.amount.toLocaleString()}</div></div>`;
+  const counts = {}; TX.forEach(t => counts[t.category] = (counts[t.category] || 0) + 1);
+  const cats = [["all", "전체", TX.length], ["fine", "벌금", counts.fine || 0], ["interest", "이자", counts.interest || 0], ["expense", "지출", counts.expense || 0], ["other", "기타", counts.other || 0]];
+  let h = `<div class="card">
+    <div class="c-hd"><h2>거래내역</h2><span class="c-sub" id="rescnt"></span></div>
+    <div class="search">${IC.search}<input id="q" type="search" autocomplete="off" placeholder="이름·적요 검색" value="${esc(Q)}"><button class="qclr${Q ? " show" : ""}" id="qclr" aria-label="검색어 지우기">${IC.close}</button></div>
+    <div class="filters">${cats.map(([k, n, c]) => `<button class="fchip${FILTER === k ? " on" : ""}" data-cat="${k}">${n}<em>${c}</em></button>`).join("")}</div>
+    <div id="rows"></div>
+  </div>`;
+  $("#p-list").innerHTML = h;
+
+  const q = $("#q");
+  q.addEventListener("input", () => {
+    Q = q.value;
+    $("#qclr").classList.toggle("show", !!Q);
+    paintList();
   });
-  if (TX.length > 300) h += `<div class="sub" style="text-align:center;padding-top:8px">최근 300건만 표시</div>`;
-  $("#p-list").innerHTML = h + `</div>`;
+  $("#qclr").addEventListener("click", () => {
+    Q = ""; q.value = ""; $("#qclr").classList.remove("show"); paintList(); q.focus();
+  });
+  $$(".fchip").forEach(b => b.addEventListener("click", () => {
+    FILTER = b.dataset.cat;
+    $$(".fchip").forEach(x => x.classList.toggle("on", x === b));
+    paintList();
+  }));
+  paintList();
+}
+
+function paintList() {
+  const rowsEl = $("#rows"); if (!rowsEl) return;
+  const needle = Q.trim().toLowerCase();
+  let rows = TX.filter(t => FILTER === "all" || t.category === FILTER);
+  if (needle) rows = rows.filter(t => String(t.memo || "").toLowerCase().includes(needle) || String(t.tx_type || "").toLowerCase().includes(needle) || mname(t.member_id).toLowerCase().includes(needle));
+  const shown = rows.slice(0, 300);
+  let h = "";
+  if (!rows.length) h = `<div class="empty">${IC.empty}${needle || FILTER !== "all" ? "조건에 맞는 내역이 없어요" : "거래내역이 없어요"}</div>`;
+  shown.forEach(t => {
+    const sign = t.direction === "in" ? "+" : "-";
+    const cat = ADMIN
+      ? `<select class="catsel" data-id="${t.id}" data-memo="${esc(t.memo)}" onchange="changeCat(this)">${Object.entries(CAT).map(([k, v]) => `<option value="${k}" ${k === t.category ? "selected" : ""}>${v}</option>`).join("")}</select>`
+      : `<span class="tag ${t.category}">${CAT[t.category]}</span>`;
+    h += `<div class="trow">
+      <div class="dir ${t.direction}">${t.direction === "in" ? IC.down : IC.up}</div>
+      <div class="tmid"><div class="tmem">${esc(t.memo || t.tx_type)}</div><div class="tsub">${fmtDT(t.tx_at)} · 잔액 ${(t.balance ?? 0).toLocaleString()}</div></div>
+      <div class="tright"><div class="tamt ${t.direction}">${sign}${t.amount.toLocaleString()}</div>${cat}</div>
+    </div>`;
+  });
+  if (rows.length > 300) h += `<div class="more">최근 300건만 표시 · ${rows.length - 300}건 더 있어요</div>`;
+  rowsEl.innerHTML = h;
+  const rc = $("#rescnt"); if (rc) rc.textContent = (needle || FILTER !== "all" ? "검색 " : "") + rows.length + "건";
 }
 async function changeCat(el) {
   const { error } = await sb.rpc("admin_set_category", { pin: PIN, tx_id: +el.dataset.id, cat: el.value, member_name: el.dataset.memo });
@@ -186,26 +674,63 @@ async function changeCat(el) {
 
 function renderAdmin() {
   if (!ADMIN) {
-    $("#p-admin").innerHTML = `<div class="card"><h2>관리자 로그인</h2><input id="pin" type="password" inputmode="numeric" placeholder="관리자 PIN"><button class="btn" onclick="login()">로그인</button><div id="lmsg" class="msg err"></div></div>`;
+    $("#p-admin").innerHTML = `<div class="card">
+      <div class="lock-wrap">
+        <div class="lock-ico">${IC.lock}</div>
+        <div class="lock-t">관리자 로그인</div>
+        <div class="lock-s">PIN을 입력하면 거래내역 업로드와<br>멤버 관리를 할 수 있어요</div>
+      </div>
+      <div class="field"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="관리자 PIN"></div>
+      <button class="btn" onclick="login()">로그인</button>
+      <div id="lmsg" class="msg err"></div>
+    </div>`;
     return;
   }
   const cnt = {}; TX.filter(t => t.category === "fine").forEach(t => cnt[t.member_id] = (cnt[t.member_id] || 0) + t.fine_count);
   const opts = MEMBERS.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
   $("#p-admin").innerHTML = `
-  <div class="card"><h2>📤 엑셀 업로드 (토스뱅크 거래내역)</h2>
-  <input type="file" id="file" accept=".xlsx,.xls,.csv" onchange="onFile(this.files[0])">
-  <div id="pv" class="msg"></div>
-  <button class="btn" id="goimp" disabled onclick="doImport()">DB에 저장</button>
-  <div class="sub" style="margin-top:8px">같은 거래는 다시 올려도 중복 저장되지 않아요. 입금은 모두 벌금(5,000원당 1회)으로, 이자입금은 이자로, 출금은 지출로 분류돼요.</div></div>
-  <div class="card"><h2>👥 멤버 관리</h2>
-  ${MEMBERS.map(m => `<div class="row"><div class="name">${esc(m.name)}<small>벌금 ${cnt[m.id] || 0}회${m.aliases.length ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</small></div><button class="btn gray" style="width:auto;margin:0;padding:6px 10px;font-size:13px" onclick="renameM(${m.id})">이름변경</button><button class="btn gray" style="width:auto;margin:0;padding:6px 10px;font-size:13px;color:#dc2626" onclick="delM(${m.id})">삭제</button></div>`).join("") || `<div class="empty">멤버 없음</div>`}
-  <h2 style="margin-top:14px">같은 사람 합치기 (입금자명이 다를 때)</h2>
-  <select id="mf">${opts}</select><div class="sub" style="margin:4px 0">↓ 이 사람을 아래로 합쳐요</div><select id="mt">${opts}</select>
-  <button class="btn" onclick="mergeM()">합치기</button><div id="mmsg" class="msg"></div></div>
-  <div class="card"><button class="btn gray" onclick="logout()">로그아웃</button></div>`;
+  <div class="card">
+    <div class="c-hd"><h2>거래내역 업로드</h2><span class="c-sub">토스뱅크 엑셀</span></div>
+    <label class="drop" id="drop" for="file">
+      <span class="dico">${IC.upload}</span>
+      <b>엑셀 파일 선택</b>
+      <span>파일을 끌어다 놓거나 눌러서 골라주세요 (.xlsx / .csv)</span>
+    </label>
+    <input class="sr" type="file" id="file" accept=".xlsx,.xls,.csv" onchange="onFile(this.files[0])">
+    <div id="fname" class="fname"></div>
+    <div id="pv" class="msg pv"></div>
+    <button class="btn" id="goimp" disabled onclick="doImport()">DB에 저장</button>
+    <div class="hint">같은 거래는 다시 올려도 중복 저장되지 않아요. 입금은 모두 벌금(5,000원당 1회)으로, 이자입금은 이자로, 출금은 지출로 분류돼요.</div>
+  </div>
+  <div class="card">
+    <div class="c-hd"><h2>멤버 관리</h2><span class="c-sub">${MEMBERS.length}명</span></div>
+    ${MEMBERS.map(m => `<div class="mrow">
+      <span class="av" style="${avStyle(m.id)}">${esc(init1(m.name))}</span>
+      <div class="mmid"><div class="mnm">${esc(m.name)}</div><div class="mmeta">벌금 ${cnt[m.id] || 0}회${(m.aliases && m.aliases.length) ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</div></div>
+      <div class="mact"><button class="mini" onclick="renameM(${m.id})">이름변경</button><button class="mini danger" onclick="delM(${m.id})">삭제</button></div>
+    </div>`).join("") || `<div class="empty">${IC.empty}멤버가 없어요</div>`}
+    <div class="c-hd" style="margin:18px 0 10px"><h2>같은 사람 합치기</h2><span class="c-sub">입금자명이 다를 때</span></div>
+    <div class="merge-row">
+      <select id="mf" class="sel">${opts}</select>
+      <span class="arrow">${IC.arrowR}</span>
+      <select id="mt" class="sel">${opts}</select>
+    </div>
+    <div class="merge-note">${IC.arrowR} 왼쪽 사람을 오른쪽으로 합쳐요</div>
+    <button class="btn" onclick="mergeM()">합치기</button>
+    <div id="mmsg" class="msg err"></div>
+  </div>
+  <div class="logout-row"><button class="btn ghost" onclick="logout()">로그아웃</button></div>`;
+
+  const dz = $("#drop");
+  if (dz) {
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+    dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) onFile(f); });
+  }
 }
 async function login() {
   const pin = $("#pin").value.trim();
+  if (!pin) { $("#lmsg").textContent = "PIN을 입력해 주세요"; return; }
   const { data, error } = await sb.rpc("admin_check", { pin });
   if (error || !data) { $("#lmsg").textContent = "PIN이 올바르지 않아요"; return; }
   PIN = pin; ADMIN = true; sessionStorage.setItem("pin", pin); render();
@@ -245,6 +770,7 @@ const toNum = v => typeof v === "number" ? v : Number(String(v ?? "").replace(/[
 
 async function onFile(f) {
   PARSED = []; $("#goimp").disabled = true;
+  const fn = $("#fname"); if (fn) fn.textContent = f ? `${f.name} · ${Math.max(1, Math.round(f.size / 1024)).toLocaleString()}KB` : "";
   if (!f) return;
   try {
     const wb = XLSX.read(await f.arrayBuffer(), { type: "array", cellDates: false });
@@ -263,22 +789,22 @@ async function onFile(f) {
     }
     const ins = PARSED.filter(x => !x.tx_type.includes("출금"));
     const fines = ins.filter(x => !x.tx_type.includes("이자") && x.amount % FINE_UNIT === 0);
-    $("#pv").className = "msg ok";
+    $("#pv").className = "msg ok pv";
     $("#pv").textContent = `읽은 거래 ${PARSED.length}건\n· 벌금 입금 ${fines.length}건 (${fines.reduce((s, x) => s + x.amount / FINE_UNIT, 0)}회)\n· 이자 ${PARSED.filter(x => x.tx_type.includes("이자")).length}건\n· 출금 ${PARSED.filter(x => x.tx_type.includes("출금")).length}건`;
     $("#goimp").disabled = !PARSED.length;
-  } catch (e) { $("#pv").className = "msg err"; $("#pv").textContent = e.message; }
+  } catch (e) { $("#pv").className = "msg err pv"; $("#pv").textContent = e.message; }
 }
 async function doImport() {
   $("#goimp").disabled = true; let ins = 0, skip = 0;
   try {
     for (let i = 0; i < PARSED.length; i += 100) {
-      $("#pv").className = "msg"; $("#pv").textContent = `저장 중… ${Math.min(i + 100, PARSED.length)}/${PARSED.length}`;
+      $("#pv").className = "msg pv"; $("#pv").textContent = `저장 중… ${Math.min(i + 100, PARSED.length)}/${PARSED.length}`;
       const { data, error } = await sb.rpc("admin_import", { pin: PIN, rows: PARSED.slice(i, i + 100) });
       if (error) throw error; ins += data.inserted; skip += data.skipped;
     }
     await loadAll(); render();
-    $("#pv").className = "msg ok"; $("#pv").textContent = `완료! 새로 저장 ${ins}건 · 이미 있어서 건너뜀 ${skip}건`;
-  } catch (e) { $("#pv").className = "msg err"; $("#pv").textContent = "저장 실패: " + e.message; }
+    $("#pv").className = "msg ok pv"; $("#pv").textContent = `완료! 새로 저장 ${ins}건 · 이미 있어서 건너뜀 ${skip}건`;
+  } catch (e) { $("#pv").className = "msg err pv"; $("#pv").textContent = "저장 실패: " + e.message; }
 }
 
 (async () => {
@@ -287,6 +813,7 @@ async function doImport() {
     await loadAll(); render();
   } catch (e) {
     $("#upd").textContent = "불러오기 실패: " + (e.message || e) + " (SQL을 먼저 실행했는지 확인해 주세요)";
+    setSync("err", "오류");
     renderAdmin();
   }
 })();

@@ -90,6 +90,7 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 .acct-cp svg{width:13px;height:13px;flex:none}
 .acct-cp:active{transform:scale(.94)}
 .acct-cp.done{background:var(--green-t);color:#009B5C}
+@media (max-width:340px){.acct-no{font-size:14px}.acct-cp{padding:9px 10px}}
 
 /* ---------- rank ---------- */
 .hero{position:relative;overflow:hidden}
@@ -443,8 +444,7 @@ const IC = {
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>`,
   empty: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5h7"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>`,
   bank: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5L12 4l8.5 5.5"/><path d="M5.5 9.5v9M18.5 9.5v9"/><path d="M9.5 9.5v9M14.5 9.5v9"/><path d="M3.5 18.5h17"/></svg>`,
-  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15"/></svg>`,
-  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.4 4.4L19 7.6"/></svg>`
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M15 6.2A2.2 2.2 0 0 0 12.8 4H6.2A2.2 2.2 0 0 0 4 6.2v6.6A2.2 2.2 0 0 0 6.2 15"/></svg>`
 };
 
 /* ---------- 모임 통장 계좌번호 ---------- */
@@ -460,7 +460,7 @@ const acctCard = () => `<div class="card acct">
 function copyAcct(btn) {
   const done = () => {
     btn.classList.add("done");
-    btn.innerHTML = IC.check + "<span>복사됨 ✓</span>";
+    btn.innerHTML = "<span>복사됨 ✓</span>";
     clearTimeout(btn._ct);
     btn._ct = setTimeout(() => {
       btn.classList.remove("done");

@@ -142,6 +142,7 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 .r-top{display:flex;align-items:baseline;gap:6px}
 .rnm{font-size:13.5px;font-weight:700;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rlast{font-size:10.5px;font-weight:500;color:var(--t3);flex:none}
+.r-btm{display:flex;margin-top:6px}
 .bar{height:5px;border-radius:99px;background:#EFF1F4;margin-top:7px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB0FB,#3182F6);transition:width .5s ease}
 .ramt{flex:none;text-align:right;font-size:13px;font-weight:800;letter-spacing:-.03em}
@@ -323,6 +324,15 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 }
 .mini.danger{color:var(--red);background:var(--red-t)}
 
+.addrow{display:flex;align-items:center;gap:8px;margin-top:2px}
+.addin{
+  flex:1;min-width:0;border:1px solid rgba(0,0,0,.07);background:var(--bg);border-radius:12px;
+  padding:11px 12px;font-size:13px;font-weight:700;color:var(--t1);outline:none;font-family:inherit;transition:.15s;
+}
+.addin::placeholder{color:var(--t3);font-weight:500}
+.addin:focus{background:#fff;border-color:rgba(49,130,246,.45);box-shadow:0 0 0 3px rgba(49,130,246,.10)}
+.addbtn{width:auto;flex:none;margin-top:0;padding:11px 18px;font-size:13px;border-radius:12px}
+
 .merge-row{display:flex;align-items:center;gap:8px}
 .merge-row .sel{flex:1;min-width:0}
 .sel{
@@ -338,6 +348,120 @@ main{max-width:500px;margin:0 auto;padding:14px 16px 8px}
 .merge-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10.5px;font-weight:600;color:var(--t3);margin:2px 0 8px}
 .merge-note svg{width:13px;height:13px}
 .logout-row{margin-top:2px}
+
+/* ---------- streak ---------- */
+.sb{
+  display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;
+  font-size:9.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  padding:3px 6px;border-radius:999px;background:var(--green-t);color:#009B5C;
+}
+.sb.hot{background:var(--red-t);color:var(--red)}
+.sb.md{font-size:10px;padding:3px 7px}
+.pod .sb{margin-top:4px}
+.sh{
+  display:flex;align-items:center;gap:11px;margin-bottom:12px;padding:13px 15px;
+  background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);
+}
+.sh-ico{
+  width:36px;height:36px;border-radius:12px;flex:none;font-size:18px;line-height:1;
+  display:flex;align-items:center;justify-content:center;background:var(--green-t);
+}
+.sh-mid{flex:1;min-width:0}
+.sh-l{font-size:10.5px;font-weight:700;color:var(--t3)}
+.sh-n{font-size:13.5px;font-weight:800;letter-spacing:-.03em;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-n b{color:#009B5C;margin-left:3px}
+.sh-sub{flex:none;text-align:right;font-size:10px;font-weight:700;color:var(--t3);line-height:1.4}
+.sh-sub b{display:block;font-size:11px;font-weight:800;color:var(--t2);letter-spacing:-.02em}
+.tap{cursor:pointer;transition:transform .12s ease, background .15s}
+.tap:active{transform:scale(.985)}
+.rank-row.tap{border-radius:12px;padding-left:4px;padding-right:4px;margin:0 -4px}
+.rank-row.tap:active{background:var(--bg2)}
+
+/* ---------- member sheet ---------- */
+.mb{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(17,26,40,.44);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .2s ease;
+}
+.mb.on{opacity:1}
+.sheet{
+  position:relative;width:100%;max-width:500px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:#fff;border-radius:24px 24px 0 0;padding:9px 20px calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.22,.85,.3,1);
+}
+.mb.on .sheet{transform:none}
+.grab{width:38px;height:4px;border-radius:99px;background:#E3E6EA;margin:0 auto 14px}
+.shut{
+  position:absolute;right:12px;top:10px;width:30px;height:30px;border:0;border-radius:50%;
+  background:var(--bg);color:var(--t2);display:flex;align-items:center;justify-content:center;padding:0;
+}
+.shut svg{width:13px;height:13px}
+.m-hd{display:flex;align-items:center;gap:12px;padding-right:34px}
+.m-hd .av{width:50px;height:50px;font-size:18px}
+.m-nm{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.m-rk{display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap}
+.m-rk .rk{font-size:10.5px;font-weight:800;color:var(--blue-d);background:var(--blue-t);border-radius:999px;padding:3px 7px}
+.m-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.m-st{background:var(--bg2);border-radius:14px;padding:11px 10px}
+.m-st .l{font-size:10px;font-weight:700;color:var(--t3);white-space:nowrap}
+.m-st .v{font-size:13.5px;font-weight:800;letter-spacing:-.03em;margin-top:5px;white-space:nowrap}
+.m-st .v small{font-size:9.5px;font-weight:700;color:var(--t3);margin-left:1px}
+.m-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 10px}
+.m-sec h3{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.m-sec span{font-size:10.5px;font-weight:700;color:var(--t3)}
+.chart{display:flex;align-items:flex-end;gap:5px;padding:4px 0 0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.col .v{font-size:8.5px;font-weight:800;color:var(--t3);margin-bottom:4px;white-space:nowrap}
+.col .b{width:100%;border-radius:7px 7px 3px 3px;background:#D8E7FD;min-height:4px}
+.col.max .b{background:linear-gradient(180deg,#FF9F6E,#F04452)}
+.col.max .v{color:var(--red)}
+.col .ml{font-size:8.5px;font-weight:700;color:var(--t3);margin-top:6px;white-space:nowrap}
+.col.max .ml{color:var(--t2)}
+.hl{
+  display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:13px;
+  background:#FFF5EF;color:#B44A0E;font-size:11.5px;font-weight:700;letter-spacing:-.02em;
+}
+.hl b{font-weight:800}
+.m-list{margin-top:2px}
+.fl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}
+.fl:first-child{border-top:0}
+.fl-d{flex:none;font-size:10.5px;font-weight:700;color:var(--t3);width:62px;white-space:nowrap}
+.fl-m{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-a{flex:none;font-size:12.5px;font-weight:800;letter-spacing:-.03em}
+.fl-a small{display:block;text-align:right;font-size:9.5px;font-weight:700;color:var(--t3);margin-top:1px}
+.m-empty{text-align:center;font-size:11.5px;font-weight:600;color:var(--t3);padding:18px 0 4px}
+.m-empty.zero{padding:34px 0 22px;font-size:12.5px;font-weight:700;color:var(--t2);line-height:1.5}
+.m-empty.zero span{display:block;font-size:26px;margin-bottom:8px}
+@media (min-width:560px){
+  .mb{align-items:center;padding:24px}
+  .sheet{border-radius:24px;max-height:82vh;transform:translateY(16px) scale(.97)}
+  .mb.on .sheet{transform:none}
+  .grab{display:none}
+  .shut{top:14px;right:14px}
+}
+
+/* ---------- goal gauge ---------- */
+.g-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.g-pct{font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.g-pct small{font-size:11.5px;font-weight:700;color:var(--t3);letter-spacing:-.02em;margin-left:3px}
+.g-left{font-size:11px;font-weight:700;color:var(--t2);padding-bottom:3px;white-space:nowrap}
+.gbar{height:11px;border-radius:99px;background:#EFF1F4;overflow:hidden;margin-top:11px}
+.gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFCE6A,#FF8A3D);transition:width .5s ease}
+.gbar.full i{background:linear-gradient(90deg,#34D399,#0BB878)}
+.g-meta{font-size:10.5px;font-weight:600;color:var(--t3);margin-top:9px}
+.gchips{display:flex;gap:6px;margin-top:12px}
+.gchip{
+  flex:1;border:1px solid var(--line);background:var(--bg2);color:var(--t2);border-radius:11px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;padding:9px 0;transition:.15s;
+}
+.gchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.conv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+.cv{
+  background:var(--bg2);border-radius:13px;padding:11px 6px;text-align:center;
+  font-size:10.5px;font-weight:800;color:var(--t1);letter-spacing:-.03em;line-height:1.4;
+}
+.cv em{display:block;font-style:normal;font-size:9px;font-weight:600;color:var(--t3);letter-spacing:-.01em;margin-top:4px}
+.cv b{color:#B44A0E}
 
 /* ---------- nav ---------- */
 nav{
@@ -417,6 +541,10 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let TX = [], MEMBERS = [], PIN = sessionStorage.getItem("pin") || "", ADMIN = false, PARSED = [];
 let FILTER = "all", Q = "", WEEK_ALL = false; const WEEK_LIMIT = 12;
+const GOAL_KEY = "gym-goal-v1", GOAL_DEFAULT = 500000;
+const GOAL_PRESETS = [[300000, "30만"], [500000, "50만"], [800000, "80만"], [1000000, "100만"]];
+const readGoal = () => { try { const v = +localStorage.getItem(GOAL_KEY); return v > 0 ? v : GOAL_DEFAULT; } catch (e) { return GOAL_DEFAULT; } };
+let GOAL = readGoal();
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const won = n => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("ko-KR") + "원";
@@ -429,6 +557,17 @@ const CAT = { fine: "벌금", interest: "이자", expense: "지출", other: "기
 const AV = [["#E8F1FE","#1B64DA"],["#E9F9F1","#009B5C"],["#F1EDFE","#6B4EE6"],["#FFF2E8","#D9661B"],["#FFEEF0","#E5484D"],["#E4F6F8","#0E8C99"],["#EFF1F4","#4E5968"],["#FFF6E0","#B07A00"],["#FDEDF7","#C4379B"]];
 const avStyle = id => { const [b,c] = AV[(Math.abs(+id)||0) % AV.length]; return `background:${b};color:${c}`; };
 const init1 = s => String(s || "?").trim().charAt(0) || "?";
+
+/* ---------- 무벌금 스트릭 ---------- */
+const DAY = 864e5;
+const kstDayNum = d => { const k = kst(d); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); };
+const todayKST = () => kstDayNum(new Date());
+const streakOf = last => Math.max(0, Math.round((todayKST() - kstDayNum(last)) / DAY));
+const streakBadge = (d, short) => d == null
+  ? `<span class="sb">🛡️ 무벌금 개근</span>`
+  : d <= 0
+  ? `<span class="sb hot">오늘 벌금</span>`
+  : `<span class="sb">🛡️ ${d}일${short ? "" : "째 무벌금"}</span>`;
 
 const IC = {
   down: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10"/><path d="M17 10v7h-7"/></svg>`,
@@ -521,18 +660,26 @@ function render() {
   setSync("ok", "동기화됨");
 }
 
+let RANK = [];
 function renderRank() {
   const fines = TX.filter(t => t.category === "fine");
   const by = {};
   fines.forEach(t => { const k = t.member_id; (by[k] = by[k] || { id: k, cnt: 0, amt: 0, last: t.tx_at }).cnt += t.fine_count; by[k].amt += t.amount; if (t.tx_at > by[k].last) by[k].last = t.tx_at; });
-  const list = Object.values(by).sort((a, b) => b.amt - a.amt || b.cnt - a.cnt);
-  const total = list.reduce((s, x) => s + x.amt, 0), max = list.length ? list[0].amt : 1;
-  const cntAll = list.reduce((s, x) => s + x.cnt, 0);
+  const payers = Object.values(by).sort((a, b) => b.amt - a.amt || b.cnt - a.cnt);
+  payers.forEach((x, i) => { x.rank = i + 1; x.day = streakOf(x.last); x.zero = false; });
+  const zeros = MEMBERS.filter(m => !by[m.id])
+    .map(m => ({ id: m.id, cnt: 0, amt: 0, last: null, day: null, zero: true }))
+    .sort((a, b) => mname(a.id).localeCompare(mname(b.id), "ko"));
+  const list = payers.concat(zeros);
+  list.forEach((x, i) => { if (x.zero) x.rank = i + 1; });
+  RANK = list;
+  const total = payers.reduce((s, x) => s + x.amt, 0), max = payers.length ? payers[0].amt : 1;
+  const cntAll = payers.reduce((s, x) => s + x.cnt, 0);
 
   let h = acctCard() + `<div class="card hero">
     <div class="hero-top"><span class="lbl">누적 벌금</span><span class="unit">1회 ${num(FINE_UNIT)}원 기준</span></div>
     <div class="big">${num(total)}<span>원</span></div>
-    <div class="hero-foot"><span>총 ${cntAll}회</span><span class="sep"></span><span>${list.length}명 참여</span>${list.length ? `<span class="sep"></span><span>1인 평균 ${num(Math.round(total / list.length))}원</span>` : ""}</div>
+    <div class="hero-foot"><span>총 ${cntAll}회</span><span class="sep"></span><span>${payers.length}명 참여</span>${zeros.length ? `<span class="sep"></span><span>개근 ${zeros.length}명</span>` : ""}${payers.length ? `<span class="sep"></span><span>1인 평균 ${num(Math.round(total / payers.length))}원</span>` : ""}</div>
   </div>`;
 
   if (!list.length) {
@@ -540,38 +687,129 @@ function renderRank() {
     return;
   }
 
-  const top = list.slice(0, 3);
-  h += `<div class="card"><div class="c-hd"><h2>벌금 랭킹 TOP ${top.length}</h2><span class="c-sub">많이 낸 순</span></div><div class="podium">`;
-  [1, 0, 2].forEach(i => {
-    if (!top[i]) return;
-    const x = top[i];
-    h += `<div class="pod${i === 0 ? " first" : ""}">
-      <div class="pod-av"><span class="av" style="${avStyle(x.id)}">${esc(init1(mname(x.id)))}</span><i class="md md${i + 1}">${i + 1}</i></div>
-      <div class="pod-nm">${esc(mname(x.id))}</div>
-      <div class="pod-amt">${num(x.amt)}<span>원</span></div>
-      <div class="pod-cnt">${x.cnt}회</div>
-      <div class="pod-bar pb${i + 1}"></div>
+  const shield = payers.slice().filter(x => x.day > 0).sort((a, b) => b.day - a.day);
+  const best = shield[0], second = shield[1];
+  if (best) {
+    h += `<div class="sh">
+      <span class="sh-ico">🛡️</span>
+      <div class="sh-mid">
+        <div class="sh-l">최장 무벌금 방어 1위</div>
+        <div class="sh-n">${esc(mname(best.id))}<b>${best.day}일째</b></div>
+      </div>
+      ${second ? `<div class="sh-sub">2위<b>${esc(mname(second.id))} · ${second.day}일</b></div>` : ""}
     </div>`;
-  });
-  h += `</div></div>`;
+  }
 
-  const rest = list.slice(3);
-  if (rest.length) {
-    h += `<div class="card"><div class="c-hd"><h2>전체 순위</h2><span class="c-sub">${list.length}명</span></div>`;
-    rest.forEach((x, i) => {
-      h += `<div class="rank-row">
-        <div class="rno">${i + 4}</div>
+  const rankRow = x => `<div class="rank-row tap" role="button" tabindex="0" aria-label="${esc(mname(x.id))} 상세 보기" onclick="openMember(${x.id})" onkeydown="if(event.key==='Enter')openMember(${x.id})">
+        <div class="rno">${x.rank}</div>
         <span class="av" style="${avStyle(x.id)}">${esc(init1(mname(x.id)))}</span>
         <div class="rmid">
-          <div class="r-top"><span class="rnm">${esc(mname(x.id))}</span><span class="rlast">최근 ${fmtDT(x.last).slice(5, 10)}</span></div>
-          <div class="bar"><i style="width:${Math.max(3, Math.round(x.amt / max * 100))}%"></i></div>
+          <div class="r-top"><span class="rnm">${esc(mname(x.id))}</span><span class="rlast">${x.zero ? "벌금 없음" : "최근 " + fmtDT(x.last).slice(5, 10)}</span></div>
+          <div class="bar"><i style="width:${x.amt ? Math.max(3, Math.round(x.amt / max * 100)) : 0}%"></i></div>
+          <div class="r-btm">${streakBadge(x.zero ? null : x.day)}</div>
         </div>
         <div class="ramt">${num(x.amt)}원<small>${x.cnt}회</small></div>
       </div>`;
+
+  const top = payers.slice(0, 3);
+  if (top.length) {
+    h += `<div class="card"><div class="c-hd"><h2>벌금 랭킹 TOP ${top.length}</h2><span class="c-sub">많이 낸 순</span></div><div class="podium">`;
+    [1, 0, 2].forEach(i => {
+      if (!top[i]) return;
+      const x = top[i];
+      h += `<div class="pod${i === 0 ? " first" : ""} tap" role="button" tabindex="0" aria-label="${esc(mname(x.id))} 상세 보기" onclick="openMember(${x.id})" onkeydown="if(event.key==='Enter')openMember(${x.id})">
+        <div class="pod-av"><span class="av" style="${avStyle(x.id)}">${esc(init1(mname(x.id)))}</span><i class="md md${i + 1}">${i + 1}</i></div>
+        <div class="pod-nm">${esc(mname(x.id))}</div>
+        <div class="pod-amt">${num(x.amt)}<span>원</span></div>
+        <div class="pod-cnt">${x.cnt}회</div>
+        ${streakBadge(x.day, true)}
+        <div class="pod-bar pb${i + 1}"></div>
+      </div>`;
     });
+    h += `</div></div>`;
+  }
+
+  const rest = list.slice(top.length);
+  if (rest.length) {
+    h += `<div class="card"><div class="c-hd"><h2>전체 순위</h2><span class="c-sub">${list.length}명</span></div>`;
+    rest.forEach(x => { h += rankRow(x); });
     h += `</div>`;
   }
   $("#p-rank").innerHTML = h;
+}
+
+/* ---------- 멤버 상세 리포트 ---------- */
+let MODAL_OV = null;
+const memberFines = id => TX.filter(t => t.category === "fine" && t.member_id === id)
+  .sort((a, b) => String(b.tx_at).localeCompare(String(a.tx_at)));
+function memberMonths(id) {
+  const mo = {};
+  memberFines(id).forEach(t => {
+    const k = kst(t.tx_at), key = `${k.getUTCFullYear()}-${p2(k.getUTCMonth() + 1)}`;
+    const o = mo[key] = mo[key] || { k: key, amt: 0, cnt: 0 };
+    o.amt += t.amount; o.cnt += t.fine_count;
+  });
+  return Object.keys(mo).sort().map(k => mo[k]);
+}
+const wan = n => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, "") + "만" : n >= 1000 ? Math.round(n / 1000) + "천" : String(n);
+function openMember(id) {
+  const m = MEMBERS.find(x => x.id === id), st = RANK.find(x => x.id === id);
+  if (!m || !st || document.getElementById("mb")) return;
+  const fines = memberFines(id), mo = memberMonths(id), show = mo.slice(-8);
+  const maxAmt = Math.max(1, ...show.map(x => x.amt));
+  const best = mo.slice().sort((a, b) => b.amt - a.amt || (a.k < b.k ? 1 : -1))[0];
+
+  const chart = show.map(x => {
+    const [, mm] = x.k.split("-");
+    const hpx = Math.max(4, Math.round(x.amt / maxAmt * 66));
+    return `<div class="col${best && x.k === best.k ? " max" : ""}"><span class="v">${wan(x.amt)}</span><i class="b" style="height:${hpx}px"></i><span class="ml">${x.k.slice(2, 4)}.${mm}</span></div>`;
+  }).join("");
+
+  const rows = fines.map(t => `<div class="fl">
+      <span class="fl-d">${fmtDT(t.tx_at).slice(5, 10)}</span>
+      <span class="fl-m">${esc(t.memo || t.tx_type || "벌금")}</span>
+      <span class="fl-a">${num(t.amount)}원<small>${t.fine_count}회</small></span>
+    </div>`).join("");
+
+  const body = fines.length
+    ? `<div class="m-sec"><h3>월별 벌금</h3><span>${mo.length}개월 · ${fines.length}건</span></div>
+    <div class="chart">${chart}</div>
+    ${best ? `<div class="hl">🔥 최다 벌금 월 <b>${best.k.replace("-", ".")}</b> · ${num(best.amt)}원 (${best.cnt}회)</div>` : ""}
+    <div class="m-sec"><h3>벌금 입금 내역</h3><span>${fines.length}건</span></div>
+    <div class="m-list">${rows}</div>`
+    : `<div class="m-empty zero"><span>🌱</span>아직 벌금 내역이 없는 모범생이에요</div>`;
+
+  const wrap = document.createElement("div");
+  wrap.className = "mb"; wrap.id = "mb";
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(m.name)} 상세 리포트">
+    <div class="grab"></div>
+    <button class="shut" type="button" aria-label="닫기" onclick="closeMember()">${IC.close}</button>
+    <div class="m-hd">
+      <span class="av" style="${avStyle(m.id)}">${esc(init1(m.name))}</span>
+      <div><div class="m-nm">${esc(m.name)}</div><div class="m-rk"><span class="rk">${st.rank}위</span>${streakBadge(st.zero ? null : st.day)}</div></div>
+    </div>
+    <div class="m-stats">
+      <div class="m-st"><div class="l">총 벌금</div><div class="v">${num(st.amt)}<small>원</small></div></div>
+      <div class="m-st"><div class="l">총 횟수</div><div class="v">${st.cnt}<small>회</small></div></div>
+      <div class="m-st"><div class="l">연속 무벌금</div><div class="v">${st.zero ? `<small>개근</small>` : st.day > 0 ? st.day + `<small>일</small>` : `<small>오늘 벌금</small>`}</div></div>
+    </div>
+    ${body}
+  </div>`;
+  wrap.addEventListener("click", e => { if (e.target === wrap) closeMember(); });
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => wrap.classList.add("on"));
+  document.addEventListener("keydown", escMember);
+  MODAL_OV = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+}
+function escMember(e) { if (e.key === "Escape") closeMember(); }
+function closeMember() {
+  const el = document.getElementById("mb"); if (!el) return;
+  el.classList.remove("on");
+  document.removeEventListener("keydown", escMember);
+  document.body.style.overflow = MODAL_OV || "";
+  MODAL_OV = null;
+  setTimeout(() => el.remove(), 240);
 }
 
 function monthly() {
@@ -603,6 +841,37 @@ function sparkSVG() {
   </svg>`;
 }
 
+function goalCard() {
+  const bal = TX.length ? TX[0].balance : 0;
+  const goal = GOAL > 0 ? GOAL : GOAL_DEFAULT;
+  const ratio = bal / goal * 100;
+  const done = bal >= goal;
+  const pct = Math.min(100, Math.max(0, Math.floor(ratio)));
+  const left = Math.max(0, goal - bal);
+  const cv = [
+    ["🥩", "소고기 약", Math.floor(bal / 35000), "인분", "3.5만원 기준"],
+    ["🍗", "치킨 약", Math.floor(bal / 22000), "마리", "2.2만원 기준"],
+    ["🍺", "생맥주 약", Math.floor(bal / 5000), "잔", "5천원 기준"]
+  ];
+  return `<div class="card" id="goalgauge">
+    <div class="c-hd"><h2>🥩 회식 목표</h2><span class="c-sub">모임 통장 잔액 기준</span></div>
+    <div class="g-top">
+      <div class="g-pct">${pct}<small>% 달성</small></div>
+      <div class="g-left">${done ? "목표 달성 🎉" + (bal > goal ? ` +${num(bal - goal)}원` : "") : `목표까지 ${won(left)}`}</div>
+    </div>
+    <div class="gbar${done ? " full" : ""}"><i style="width:${pct}%"></i></div>
+    <div class="g-meta">목표 ${num(goal)}원 · 현재 잔액 ${num(bal)}원${done ? "" : ` · ${pct}%`}</div>
+    <div class="gchips">${GOAL_PRESETS.map(([v, n]) => `<button type="button" class="gchip${v === goal ? " on" : ""}" onclick="setGoal(${v})">${n}</button>`).join("")}</div>
+    <div class="conv">${cv.map(([e, t, n, u, s]) => `<div class="cv">${e} ${t} <b>${n}</b>${u}<em>${s}</em></div>`).join("")}</div>
+  </div>`;
+}
+function setGoal(v) {
+  GOAL = v;
+  try { localStorage.setItem(GOAL_KEY, String(v)); } catch (e) { /* 저장소를 못 쓰면 이번 세션만 적용 */ }
+  const el = document.getElementById("goalgauge");
+  if (el) el.outerHTML = goalCard();
+}
+
 function renderFee() {
   const bal = TX.length ? TX[0].balance : 0;
   const sum = c => TX.filter(t => t.category === c).reduce((s, t) => s + t.amount, 0);
@@ -620,6 +889,8 @@ function renderFee() {
     <div class="hf-row">${thisMo ? `<span class="hf-chip">이번 달 벌금 ${thisMo.c}회</span><span class="hf-chip">이번 달 입금 +${num(thisMo.i)}원</span>` : `<span class="hf-chip">최근 거래 ${lastTx}</span>`}</div>
     ${sparkSVG()}
   </div>`;
+
+  h += goalCard();
 
   h += `<div class="card"><div class="c-hd"><h2>누적 수입 · 지출</h2><span class="c-sub">전체 기간</span></div><div class="tiles">
     <div class="tile"><div class="tile-top"><span class="ico blue">${IC.tileIn}</span><span class="tile-lbl">벌금 수입</span></div><div class="tile-num in">${num(fine)}<span>원</span></div></div>
@@ -768,6 +1039,12 @@ function renderAdmin() {
       <div class="mmid"><div class="mnm">${esc(m.name)}</div><div class="mmeta">벌금 ${cnt[m.id] || 0}회${(m.aliases && m.aliases.length) ? " · 별칭 " + esc(m.aliases.join(", ")) : ""}</div></div>
       <div class="mact"><button class="mini" onclick="renameM(${m.id})">이름변경</button><button class="mini danger" onclick="delM(${m.id})">삭제</button></div>
     </div>`).join("") || `<div class="empty">${IC.empty}멤버가 없어요</div>`}
+    <div class="c-hd" style="margin:18px 0 10px"><h2>멤버 추가</h2><span class="c-sub">새 이름 등록</span></div>
+    <div class="addrow">
+      <input id="newmem" class="addin" type="text" placeholder="새 멤버 이름" autocomplete="off" maxlength="20" onkeydown="if(event.key==='Enter'){event.preventDefault();addM()}">
+      <button class="btn addbtn" type="button" id="addbtn" onclick="addM()">추가</button>
+    </div>
+    <div id="mmsg2" class="msg err"></div>
     <div class="c-hd" style="margin:18px 0 10px"><h2>같은 사람 합치기</h2><span class="c-sub">입금자명이 다를 때</span></div>
     <div class="merge-row">
       <select id="mf" class="sel">${opts}</select>
@@ -786,6 +1063,21 @@ function renderAdmin() {
     dz.addEventListener("dragleave", () => dz.classList.remove("over"));
     dz.addEventListener("drop", e => { e.preventDefault(); dz.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) onFile(f); });
   }
+}
+async function addM() {
+  const el = $("#newmem"), msg = $("#mmsg2"), btn = $("#addbtn");
+  if (!el) return;
+  const name = el.value.trim();
+  if (msg) msg.textContent = "";
+  if (!name) { if (msg) msg.textContent = "이름을 입력해 주세요"; return; }
+  if (btn) btn.disabled = true;
+  const { error } = await sb.rpc("admin_add_member", { pin: PIN, new_name: name });
+  if (error) {
+    if (msg) msg.textContent = error.message;
+    if (btn) btn.disabled = false;
+    return;
+  }
+  await loadAll(); render();
 }
 async function login() {
   const pin = $("#pin").value.trim();
